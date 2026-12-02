@@ -20,13 +20,14 @@ const abis = [
   'universal',
 ]
 
+// 分支用 HEAD / @main：仓库默认分支是 main，写死 master 会 404
 const address = [
   // 国内镜像优先：raw.githubusercontent.com 在多数网络下不可直连
-  [`https://ghfast.top/https://raw.githubusercontent.com/${author.name}/${name}/master/publish/version.json`, 'direct'],
-  [`https://cdn.jsdelivr.net/gh/${author.name}/${name}/publish/version.json`, 'direct'],
-  [`https://fastly.jsdelivr.net/gh/${author.name}/${name}/publish/version.json`, 'direct'],
-  [`https://gcore.jsdelivr.net/gh/${author.name}/${name}/publish/version.json`, 'direct'],
-  [`https://raw.githubusercontent.com/${author.name}/${name}/master/publish/version.json`, 'direct'],
+  [`https://ghfast.top/https://raw.githubusercontent.com/${author.name}/${name}/HEAD/publish/version.json`, 'direct'],
+  [`https://cdn.jsdelivr.net/gh/${author.name}/${name}@main/publish/version.json`, 'direct'],
+  [`https://fastly.jsdelivr.net/gh/${author.name}/${name}@main/publish/version.json`, 'direct'],
+  [`https://gcore.jsdelivr.net/gh/${author.name}/${name}@main/publish/version.json`, 'direct'],
+  [`https://raw.githubusercontent.com/${author.name}/${name}/HEAD/publish/version.json`, 'direct'],
 ]
 
 
