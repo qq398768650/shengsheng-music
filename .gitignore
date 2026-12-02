@@ -69,3 +69,5 @@ buck-out/
 
 # design's parts
 /new_design
+
+*.log

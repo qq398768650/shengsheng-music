@@ -1,7 +1,7 @@
 {
-  "name": "lx-music-mobile",
-  "version": "1.9.4",
-  "versionCode": 82,
+  "name": "shengsheng-music",
+  "version": "2.0.0",
+  "versionCode": 20000,
   "private": true,
   "scripts": {
     "dev": "react-native run-android --active-arch-only",
@@ -29,15 +29,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lyswhut/lx-music-mobile.git"
+    "url": "git+https://github.com/qq398768650/shengsheng-music.git"
   },
   "keywords": [
     "music-player",
     "react-native-app"
   ],
   "author": {
-    "name": "lyswhut",
-    "email": "lyswhut@qq.com"
+    "name": "qq398768650",
+    "email": "398768650@qq.com"
   },
   "license": "Apache-2.0",
   "bugs": {

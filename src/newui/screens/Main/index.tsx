@@ -15,11 +15,12 @@ import {
 import { useApiSupport, emitPageEndReached, useNickName, useRecentPlayRecorder, useSafeArea } from '@/newui/hooks'
 // 直连 navigation/entry（绕开桶口），与各页跳播放同一做法，防 register→screens→pages 循环引用
 import { pushNewUiPlayer, pushNewUiSearch } from '@/newui/navigation/entry'
+import { checkAppUpdate, dismissAppUpdate, useAppUpdateState } from '@/newui/utils/appUpdate'
 import { fuseGestureBar, subscribeNewUiTab } from '@/newui/utils'
 import { RANK_PAGING, newUiStatusBarStyle, useTheme, useThemeMode } from '@/newui/theme'
 
 import { MinePage, PlaylistPage, RankPage, SettingPage } from './pages'
-import { CreateListSheet, MoreSheet, NameSheet, PlTagsSheet, SourceSheet } from './sheets'
+import { CreateListSheet, MoreSheet, NameSheet, PlTagsSheet, SourceSheet, UpdateSheet } from './sheets'
 import type { NewUiPageProps } from '../types'
 
 export interface MainScreenProps {
@@ -70,6 +71,14 @@ export const MainScreen = ({ componentId }: MainScreenProps) => {
   // 真清除动作留在 SettingPage，经 onRegisterClearCache 注册进来
   const [clearCacheConfirmVisible, setClearCacheConfirmVisible] = useState(false)
   const clearCacheActionRef = useRef<(() => void) | null>(null)
+  // 版本更新状态：浮层与启动检查共用同一份总线状态
+  const updateState = useAppUpdateState()
+
+  // 启动后延时查一次新版：错开首屏渲染与音源初始化，网络慢也不挡住入口
+  useEffect(() => {
+    const timer = setTimeout(() => { void checkAppUpdate() }, 3000)
+    return () => clearTimeout(timer)
+  }, [])
 
   // 顶栏状态点：只表示「音源还没配好」，配好后整颗撤掉（无常驻绿点）；
   // 按在线平台判定，纯本地音源也会显 warn。每次直算不用 useMemo：依赖带不到 apiSourceUpdated 事件脉冲。
@@ -261,6 +270,12 @@ export const MainScreen = ({ componentId }: MainScreenProps) => {
         okLabel={NEW_UI_SETTING_LABELS.clearConfirmButton}
         onConfirm={confirmClearCache}
         onClose={closeClearCacheConfirm}
+        bottomInset={bottom}
+      />
+      {/* 新版本浮层：启动延时查询，命中未忽略的新版才弹 */}
+      <UpdateSheet
+        visible={updateState.visible}
+        onClose={dismissAppUpdate}
         bottomInset={bottom}
       />
       {/* 提示胶囊：根层最后一子，压过浮层 */}

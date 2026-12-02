@@ -5,6 +5,7 @@ import { NEW_UI_APP_NAME, NEW_UI_APP_VERSION, NEW_UI_RECENT_CLEARED_TOAST, NEW_U
 import { useRecentPlays } from '@/newui/hooks'
 import { pushNewUiClassicSetting } from '@/newui/navigation'
 import { useThemeMode, type ThemeMode } from '@/newui/theme'
+import { checkAppUpdate } from '@/newui/utils/appUpdate'
 import { clearNewUiRecentPlays, showNewUiToast } from '@/newui/utils'
 import { clearCache, getCacheSize } from '@/plugins/player/utils'
 import { sizeFormate } from '@/utils'
@@ -23,6 +24,14 @@ const L = NEW_UI_SETTING_LABELS
  */
 export const SettingPage = memo(({ componentId, onOpenClearCacheConfirm, onRegisterClearCache }: NewUiPageProps) => {
   const { mode, setMode } = useThemeMode()
+
+  /** 关于 → 版本行：主动查更新（结果不走启动静默逻辑，直接给提示） */
+  const handleCheckUpdate = useCallback(() => {
+    void checkAppUpdate(true).then((result) => {
+      if (result == 'latest') showNewUiToast('已是最新版本')
+      else if (result == 'error') showNewUiToast('检查更新失败，请检查网络')
+    })
+  }, [])
 
   // 右侧值恒定给一句人话状态：统计中 / 统计失败 / 真实大小 / 清除中
   const [cacheValue, setCacheValue] = useState<string>(L.cacheCounting)
@@ -160,6 +169,7 @@ export const SettingPage = memo(({ componentId, onOpenClearCacheConfirm, onRegis
           title={NEW_UI_APP_NAME}
           hint={L.aboutOrigin}
           value={NEW_UI_APP_VERSION}
+          onPress={handleCheckUpdate}
         />
         <SettingsRow
           icon="user"
