@@ -1,0 +1,1111 @@
+Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+> Task :gradle-plugin:pluginDescriptors
+> Task :gradle-plugin:processResources
+> Task :gradle-plugin:compileKotlin
+> Task :gradle-plugin:compileJava NO-SOURCE
+> Task :gradle-plugin:classes
+> Task :gradle-plugin:jar
+> Task :gradle-plugin:inspectClassesForKotlinIC
+
+> Configure project :react-native-quick-md5
+react-native-quick-md5: node_modules/ found at: H:\AIWork2026\lx-music-mobile\node_modules
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
+
+This Android Gradle plugin (8.6.1) was tested up to compileSdk = 35.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 36.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 36 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=36
+to this project's gradle.properties.
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
+
+This Android Gradle plugin (8.6.1) was tested up to compileSdk = 35.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 36.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 36 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=36
+to this project's gradle.properties.
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:generateCodegenSchemaFromJavaScript SKIPPED
+> Task :app:generateCodegenArtifactsFromSchema SKIPPED
+> Task :app:generatePackageList
+> Task :app:preBuild
+> Task :app:preReleaseBuild
+> Task :app:generateReleaseBuildConfig
+> Task :react-native-async-storage_async-storage:preBuild UP-TO-DATE
+> Task :react-native-async-storage_async-storage:preReleaseBuild UP-TO-DATE
+> Task :react-native-background-timer:preBuild UP-TO-DATE
+> Task :react-native-background-timer:preReleaseBuild UP-TO-DATE
+> Task :react-native-clipboard_clipboard:preBuild UP-TO-DATE
+> Task :react-native-clipboard_clipboard:preReleaseBuild UP-TO-DATE
+> Task :react-native-community_slider:preBuild UP-TO-DATE
+> Task :react-native-community_slider:preReleaseBuild UP-TO-DATE
+> Task :react-native-async-storage_async-storage:writeReleaseAarMetadata
+> Task :react-native-background-timer:writeReleaseAarMetadata
+> Task :react-native-clipboard_clipboard:writeReleaseAarMetadata
+> Task :react-native-community_slider:writeReleaseAarMetadata
+> Task :react-native-exception-handler:preBuild UP-TO-DATE
+> Task :react-native-exception-handler:preReleaseBuild UP-TO-DATE
+> Task :react-native-file-system:preBuild UP-TO-DATE
+> Task :react-native-file-system:preReleaseBuild UP-TO-DATE
+> Task :react-native-exception-handler:writeReleaseAarMetadata
+> Task :react-native-fs:preBuild UP-TO-DATE
+> Task :react-native-file-system:writeReleaseAarMetadata
+> Task :react-native-fs:preReleaseBuild UP-TO-DATE
+> Task :react-native-local-media-metadata:preBuild UP-TO-DATE
+> Task :react-native-local-media-metadata:preReleaseBuild UP-TO-DATE
+> Task :react-native-fs:writeReleaseAarMetadata
+> Task :react-native-navigation:preBuild UP-TO-DATE
+> Task :react-native-navigation:preReactNative71ReleaseBuild UP-TO-DATE
+> Task :react-native-local-media-metadata:writeReleaseAarMetadata
+> Task :react-native-pager-view:preBuild UP-TO-DATE
+> Task :react-native-navigation:writeReactNative71ReleaseAarMetadata
+> Task :react-native-pager-view:preReleaseBuild UP-TO-DATE
+> Task :react-native-pager-view:writeReleaseAarMetadata
+
+> Task :react-native-quick-base64:generateCodegenSchemaFromJavaScript
+No modules to process in combine-js-to-schema-cli. If this is unexpected, please check if you set up your NativeComponent correctly. See combine-js-to-schema.js for how codegen finds modules.
+
+> Task :react-native-quick-base64:generateCodegenArtifactsFromSchema
+> Task :react-native-quick-base64:preBuild
+> Task :react-native-quick-base64:preReleaseBuild
+> Task :react-native-quick-md5:preBuild UP-TO-DATE
+> Task :react-native-quick-md5:preReleaseBuild UP-TO-DATE
+> Task :react-native-quick-base64:writeReleaseAarMetadata
+> Task :react-native-quick-md5:writeReleaseAarMetadata
+> Task :react-native-track-player:preBuild UP-TO-DATE
+> Task :react-native-track-player:preReleaseBuild UP-TO-DATE
+> Task :react-native-track-player:writeReleaseAarMetadata
+> Task :react-native-vector-icons:preBuild UP-TO-DATE
+> Task :react-native-vector-icons:preReleaseBuild UP-TO-DATE
+> Task :react-native-vector-icons:writeReleaseAarMetadata
+
+> Task :app:createBundleReleaseJsAndAssets
+debug Reading Metro config from H:\AIWork2026\lx-music-mobile\metro.config.js
+warning: the transform cache was reset.
+                Welcome to Metro v0.80.12
+              Fast - Scalable - Integrated
+
+
+info Writing bundle output to: android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle
+info Writing sourcemap output to: android\app\build\intermediates\sourcemaps\react\release\index.android.bundle.packager.map
+info Done writing bundle output
+info Done writing sourcemap output
+info Copying 8 asset files
+info Done copying assets
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:887:16: warning: the variable "SharedArrayBuffer" was not declared in function "from"
+    if (typeof SharedArrayBuffer !== 'undefined' && (isInstance(value, Shared...
+               ^~~~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:4290:18: warning: the variable "DebuggerInternal" was not declared in function "__shouldPauseOnThrow"
+          typeof DebuggerInternal !== 'undefined' &&
+                 ^~~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:7944:7: warning: the variable "setTimeout" was not declared in function "logCapturedError"
+      setTimeout(function () {
+      ^~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:5913:108: warning: the variable "nativeFabricUIManager" was not declared in function "onChange"
+...lInstanceHandle ? (from && nativeFabricUIManager.setIsJSResponder(from.sta...
+                              ^~~~~~~~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:6525:21: warning: the variable "clearTimeout" was not declared in anonymous function " 143#"
+    cancelTimeout = clearTimeout;
+                    ^~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:10275:30: warning: the variable "__REACT_DEVTOOLS_GLOBAL_HOOK__" was not declared in anonymous function " 143#"
+  if ("undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__) {
+                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:12636:5: warning: the variable "setImmediate" was not declared in function "handleResolved"
+    setImmediate(function () {
+    ^~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:16805:12: warning: the variable "fetch" was not declared in anonymous function " 382#"
+    fetch: fetch,
+           ^~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:16806:14: warning: the variable "Headers" was not declared in anonymous function " 382#"
+    Headers: Headers,
+             ^~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:16807:14: warning: the variable "Request" was not declared in anonymous function " 382#"
+    Request: Request,
+             ^~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:16808:15: warning: the variable "Response" was not declared in anonymous function " 382#"
+    Response: Response
+              ^~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:16965:24: warning: the variable "FileReader" was not declared in function "readBlobAsArrayBuffer"
+      var reader = new FileReader();
+                       ^~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:17016:36: warning: the variable "Blob" was not declared in anonymous function " 393#"
+        } else if (support.blob && Blob.prototype.isPrototypeOf(body)) {
+                                   ^~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:17018:40: warning: the variable "FormData" was not declared in anonymous function " 393#"
+        } else if (support.formData && FormData.prototype.isPrototypeOf(body)) {
+                                       ^~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:17020:44: warning: the variable "URLSearchParams" was not declared in anonymous function " 393#"
+...e if (support.searchParams && URLSearchParams.prototype.isPrototypeOf(body...
+                                 ^~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:17139:26: warning: the variable "AbortController" was not declared in anonymous function " 399#"
+          var ctrl = new AbortController();
+                         ^~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:17273:23: warning: the variable "XMLHttpRequest" was not declared in anonymous function " 403#"
+        var xhr = new XMLHttpRequest();
+                      ^~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:16818:71: warning: the variable "self" was not declared in anonymous function " 385#"
+...undefined' && globalThis || typeof self !== 'undefined' && self ||
+                                      ^~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:27355:27: warning: the variable "performance" was not declared in anonymous function " 707#"
+  if ("object" === typeof performance && "function" === typeof performance.no...
+                          ^~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:27378:26: warning: the variable "navigator" was not declared in anonymous function " 707#"
+  "undefined" !== typeof navigator && undefined !== navigator.scheduling && u...
+                         ^~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:27488:37: warning: the variable "MessageChannel" was not declared in anonymous function " 707#"
+  };else if ("undefined" !== typeof MessageChannel) {
+                                    ^~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:27503:34: warning: the variable "nativeRuntimeScheduler" was not declared in anonymous function " 707#"
+... = "undefined" !== typeof nativeRuntimeScheduler ? nativeRuntimeScheduler....
+                             ^~~~~~~~~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:36784:34: warning: the variable "requestAnimationFrame" was not declared in function "start 9#"
+...    this._animationFrame = requestAnimationFrame(this.onUpdate.bind(this));
+                              ^~~~~~~~~~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:62220:16: warning: the variable "TextEncoder" was not declared in anonymous function " 1543#"
+    if (typeof TextEncoder === 'function' && TextEncoder.prototype.encode) {
+               ^~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:62300:16: warning: the variable "TextDecoder" was not declared in anonymous function " 1544#"
+    if (typeof TextDecoder === 'function' && TextDecoder.prototype.decode) {
+               ^~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:73183:7: warning: the variable "add32" was not declared in anonymous function " 1609#"
+      add32 = function add32(x, y) {
+      ^~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:77235:27: warning: the variable "external" was not declared in function "callCmd"
+                      a = external.superCall(n.cmd, n.jsonStr);
+                          ^~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:92359:18: warning: the variable "setInterval" was not declared in anonymous function " 2668#"
+      var poll = setInterval(getProgress, updateInterval || 1000);
+                 ^~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:92361:16: warning: the variable "clearInterval" was not declared in anonymous function " 2669#"
+        return clearInterval(poll);
+               ^~~~~~~~~~~~~
+android\app\build\generated\assets\createBundleReleaseJsAndAssets\index.android.bundle:137910:76: warning: the variable "queueMicrotask" was not declared in anonymous function " 5203#"
+...tion' ? setImmediate : typeof queueMicrotask == 'function' ? queueMicrotas...
+                                 ^~~~~~~~~~~~~~
+
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :react-native-async-storage_async-storage:generateReleaseResValues
+> Task :react-native-async-storage_async-storage:generateReleaseResources
+> Task :react-native-async-storage_async-storage:packageReleaseResources
+> Task :react-native-background-timer:generateReleaseResValues
+> Task :react-native-background-timer:generateReleaseResources
+> Task :react-native-background-timer:packageReleaseResources
+> Task :react-native-clipboard_clipboard:generateReleaseResValues
+> Task :react-native-clipboard_clipboard:generateReleaseResources
+> Task :react-native-clipboard_clipboard:packageReleaseResources
+> Task :react-native-community_slider:generateReleaseResValues
+> Task :react-native-community_slider:generateReleaseResources
+> Task :react-native-community_slider:packageReleaseResources
+> Task :react-native-exception-handler:generateReleaseResValues
+> Task :react-native-exception-handler:generateReleaseResources
+> Task :react-native-exception-handler:packageReleaseResources
+> Task :react-native-file-system:generateReleaseResValues
+> Task :react-native-file-system:generateReleaseResources
+> Task :react-native-file-system:packageReleaseResources
+> Task :react-native-fs:generateReleaseResValues
+> Task :react-native-fs:generateReleaseResources
+> Task :react-native-fs:packageReleaseResources
+> Task :react-native-local-media-metadata:generateReleaseResValues
+> Task :react-native-local-media-metadata:generateReleaseResources
+> Task :react-native-local-media-metadata:packageReleaseResources
+> Task :react-native-navigation:generateReactNative71ReleaseResValues
+> Task :react-native-navigation:generateReactNative71ReleaseResources
+> Task :react-native-navigation:packageReactNative71ReleaseResources
+> Task :react-native-pager-view:generateReleaseResValues
+> Task :react-native-pager-view:generateReleaseResources
+> Task :react-native-pager-view:packageReleaseResources
+> Task :react-native-quick-base64:generateReleaseResValues
+> Task :react-native-quick-base64:generateReleaseResources
+> Task :react-native-quick-base64:packageReleaseResources
+> Task :react-native-quick-md5:generateReleaseResValues
+> Task :react-native-quick-md5:generateReleaseResources
+> Task :react-native-quick-md5:packageReleaseResources
+> Task :react-native-track-player:generateReleaseResValues
+> Task :react-native-track-player:generateReleaseResources
+> Task :react-native-track-player:packageReleaseResources
+> Task :react-native-vector-icons:generateReleaseResValues
+> Task :react-native-vector-icons:generateReleaseResources
+> Task :react-native-vector-icons:packageReleaseResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :react-native-async-storage_async-storage:extractDeepLinksRelease
+> Task :react-native-background-timer:extractDeepLinksRelease
+> Task :react-native-clipboard_clipboard:extractDeepLinksRelease
+> Task :react-native-community_slider:extractDeepLinksRelease
+> Task :react-native-exception-handler:extractDeepLinksRelease
+> Task :react-native-file-system:extractDeepLinksRelease
+> Task :react-native-fs:extractDeepLinksRelease
+> Task :react-native-local-media-metadata:extractDeepLinksRelease
+> Task :react-native-navigation:extractDeepLinksReactNative71Release
+> Task :react-native-clipboard_clipboard:processReleaseManifest
+
+> Task :react-native-exception-handler:processReleaseManifest
+package="com.masteratul.exceptionhandler" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-exception-handler\android\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.masteratul.exceptionhandler" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-exception-handler\android\src\main\AndroidManifest.xml.
+
+> Task :react-native-file-system:processReleaseManifest
+> Task :app:parseReleaseLocalResources
+
+> Task :react-native-fs:processReleaseManifest
+package="com.rnfs" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-fs\android\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.rnfs" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-fs\android\src\main\AndroidManifest.xml.
+
+> Task :react-native-community_slider:processReleaseManifest
+package="com.reactnativecommunity.slider" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\@react-native-community\slider\android\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.reactnativecommunity.slider" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\@react-native-community\slider\android\src\main\AndroidManifest.xml.
+
+> Task :react-native-async-storage_async-storage:processReleaseManifest
+package="com.reactnativecommunity.asyncstorage" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\@react-native-async-storage\async-storage\android\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.reactnativecommunity.asyncstorage" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\@react-native-async-storage\async-storage\android\src\main\AndroidManifest.xml.
+
+> Task :react-native-background-timer:processReleaseManifest
+> Task :react-native-local-media-metadata:processReleaseManifest
+
+> Task :react-native-navigation:processReactNative71ReleaseManifest
+package="com.reactnativenavigation" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-navigation\lib\android\app\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.reactnativenavigation" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-navigation\lib\android\app\src\main\AndroidManifest.xml.
+
+> Task :react-native-pager-view:extractDeepLinksRelease
+> Task :react-native-quick-base64:extractDeepLinksRelease
+> Task :react-native-pager-view:processReleaseManifest
+> Task :react-native-quick-md5:extractDeepLinksRelease
+> Task :react-native-quick-base64:processReleaseManifest
+> Task :react-native-track-player:extractDeepLinksRelease
+
+> Task :react-native-quick-md5:processReleaseManifest
+package="com.reactnativequickmd5" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-quick-md5\android\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.reactnativequickmd5" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-quick-md5\android\src\main\AndroidManifest.xml.
+
+> Task :react-native-vector-icons:extractDeepLinksRelease
+> Task :react-native-track-player:processReleaseManifest
+
+> Task :react-native-vector-icons:processReleaseManifest
+package="com.oblador.vectoricons" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-vector-icons\android\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.oblador.vectoricons" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\node_modules\react-native-vector-icons\android\src\main\AndroidManifest.xml.
+
+> Task :react-native-async-storage_async-storage:compileReleaseLibraryResources
+
+> Task :app:processReleaseMainManifest
+package="cn.toside.music.mobile" found in source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\android\app\src\main\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="cn.toside.music.mobile" from the source AndroidManifest.xml: H:\AIWork2026\lx-music-mobile\android\app\src\main\AndroidManifest.xml.
+H:\AIWork2026\lx-music-mobile\android\app\src\main\AndroidManifest.xml:103:9-105:48 Warning:
+	meta-data#android.support.FILE_PROVIDER_PATHS@android:resource was tagged at AndroidManifest.xml:103 to replace other declarations but no other declaration present
+
+> Task :app:processReleaseManifest
+> Task :react-native-async-storage_async-storage:parseReleaseLocalResources
+> Task :react-native-background-timer:compileReleaseLibraryResources
+> Task :react-native-clipboard_clipboard:compileReleaseLibraryResources
+> Task :react-native-background-timer:parseReleaseLocalResources
+> Task :react-native-clipboard_clipboard:parseReleaseLocalResources
+> Task :react-native-community_slider:compileReleaseLibraryResources
+> Task :app:processReleaseManifestForPackage
+> Task :react-native-clipboard_clipboard:generateReleaseRFile
+> Task :react-native-async-storage_async-storage:generateReleaseRFile
+> Task :react-native-background-timer:generateReleaseRFile
+> Task :react-native-community_slider:parseReleaseLocalResources
+> Task :react-native-exception-handler:compileReleaseLibraryResources
+> Task :react-native-community_slider:generateReleaseRFile
+> Task :react-native-file-system:compileReleaseLibraryResources
+> Task :react-native-exception-handler:parseReleaseLocalResources
+> Task :react-native-file-system:parseReleaseLocalResources
+> Task :react-native-exception-handler:generateReleaseRFile
+> Task :react-native-fs:compileReleaseLibraryResources
+> Task :react-native-file-system:generateReleaseRFile
+> Task :react-native-fs:parseReleaseLocalResources
+> Task :react-native-local-media-metadata:compileReleaseLibraryResources
+> Task :react-native-fs:generateReleaseRFile
+> Task :react-native-local-media-metadata:parseReleaseLocalResources
+> Task :react-native-navigation:compileReactNative71ReleaseLibraryResources
+> Task :react-native-local-media-metadata:generateReleaseRFile
+> Task :app:mergeReleaseResources
+> Task :react-native-pager-view:compileReleaseLibraryResources
+> Task :react-native-navigation:parseReactNative71ReleaseLocalResources
+> Task :react-native-pager-view:parseReleaseLocalResources
+> Task :react-native-quick-base64:compileReleaseLibraryResources
+> Task :react-native-navigation:generateReactNative71ReleaseRFile
+> Task :react-native-pager-view:generateReleaseRFile
+> Task :react-native-quick-base64:parseReleaseLocalResources
+> Task :react-native-quick-md5:compileReleaseLibraryResources
+> Task :react-native-quick-base64:generateReleaseRFile
+> Task :react-native-quick-md5:parseReleaseLocalResources
+> Task :react-native-quick-md5:generateReleaseRFile
+> Task :react-native-vector-icons:compileReleaseLibraryResources
+> Task :react-native-track-player:parseReleaseLocalResources
+> Task :react-native-track-player:compileReleaseLibraryResources
+> Task :react-native-vector-icons:parseReleaseLocalResources
+> Task :react-native-async-storage_async-storage:checkKotlinGradlePluginConfigurationErrors
+> Task :react-native-track-player:generateReleaseRFile
+> Task :react-native-vector-icons:generateReleaseRFile
+> Task :react-native-async-storage_async-storage:generateReleaseBuildConfig
+> Task :react-native-background-timer:generateReleaseBuildConfig
+> Task :react-native-background-timer:javaPreCompileRelease
+> Task :react-native-async-storage_async-storage:javaPreCompileRelease
+> Task :react-native-clipboard_clipboard:generateReleaseBuildConfig
+> Task :app:processReleaseResources
+
+> Task :react-native-background-timer:compileReleaseJavaWithJavac
+注: H:\AIWork2026\lx-music-mobile\node_modules\react-native-background-timer\android\src\main\java\com\ocetnik\timer\BackgroundTimerModule.java使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+
+> Task :react-native-clipboard_clipboard:javaPreCompileRelease
+> Task :react-native-community_slider:generateReleaseBuildConfig
+> Task :react-native-background-timer:bundleLibCompileToJarRelease
+
+> Task :react-native-clipboard_clipboard:compileReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: H:\AIWork2026\lx-music-mobile\node_modules\@react-native-clipboard\clipboard\android\src\main\java\com\reactnativecommunity\clipboard\ClipboardPackage.java使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+
+> Task :react-native-community_slider:javaPreCompileRelease
+> Task :react-native-clipboard_clipboard:bundleLibCompileToJarRelease
+> Task :react-native-exception-handler:generateReleaseBuildConfig
+
+> Task :react-native-community_slider:compileReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: H:\AIWork2026\lx-music-mobile\node_modules\@react-native-community\slider\android\src\oldarch\java\com\reactnativecommunity\slider\ReactSliderManager.java使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+
+> Task :react-native-exception-handler:javaPreCompileRelease
+> Task :react-native-community_slider:bundleLibCompileToJarRelease
+> Task :react-native-file-system:generateReleaseBuildConfig
+> Task :react-native-exception-handler:compileReleaseJavaWithJavac
+> Task :react-native-file-system:javaPreCompileRelease
+> Task :react-native-exception-handler:bundleLibCompileToJarRelease
+> Task :react-native-fs:generateReleaseBuildConfig
+
+> Task :react-native-file-system:compileReleaseJavaWithJavac
+注: H:\AIWork2026\lx-music-mobile\node_modules\react-native-file-system\android\src\main\java\com\filesystem\FileSystemModule.java使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: H:\AIWork2026\lx-music-mobile\node_modules\react-native-file-system\android\src\main\java\com\filesystem\AsyncTask.java使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+
+> Task :react-native-fs:javaPreCompileRelease
+> Task :react-native-local-media-metadata:generateReleaseBuildConfig
+> Task :react-native-file-system:bundleLibCompileToJarRelease
+
+> Task :react-native-fs:compileReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+
+> Task :react-native-navigation:checkKotlinGradlePluginConfigurationErrors
+> Task :react-native-local-media-metadata:javaPreCompileRelease
+> Task :react-native-fs:bundleLibCompileToJarRelease
+> Task :react-native-navigation:generateReactNative71ReleaseBuildConfig
+> Task :react-native-async-storage_async-storage:kspReleaseKotlin
+
+> Task :react-native-local-media-metadata:compileReleaseJavaWithJavac
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\audio\flac\metadatablock\MetadataBlockDataPicture.java:338: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public void isBinary(boolean b)
+                ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v24Tag.java:652: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v24Tag(ByteBuffer buffer) throws TagException
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v1Tag.java:208: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v1Tag(RandomAccessFile file) throws TagNotFoundException, IOException
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v24Frame.java:356: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v24Frame(ByteBuffer byteBuffer) throws InvalidFrameException, InvalidDataTypeException
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v23Frame.java:312: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v23Frame(ByteBuffer byteBuffer) throws InvalidFrameException, InvalidDataTypeException
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\framebody\FrameBodyUnsupported.java:52: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public FrameBodyUnsupported()
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\framebody\FrameBodyUnsupported.java:84: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public FrameBodyUnsupported(byte[] value)
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v11Tag.java:256: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v11Tag(RandomAccessFile file) throws TagNotFoundException, IOException
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v22Frame.java:295: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v22Frame(ByteBuffer byteBuffer) throws InvalidFrameException, InvalidDataTypeException
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v22Tag.java:214: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v22Tag(ByteBuffer buffer) throws TagException
+           ^
+H:\AIWork2026\lx-music-mobile\node_modules\react-native-local-media-metadata\android\src\main\java\org\jaudiotagger\tag\id3\ID3v23Tag.java:365: 警告: [dep-ann] 未使用 @Deprecated 对已过时的项目进行注释
+    public ID3v23Tag(ByteBuffer buffer) throws TagException
+           ^
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+11 个警告
+
+> Task :react-native-local-media-metadata:bundleLibCompileToJarRelease
+> Task :react-native-pager-view:checkKotlinGradlePluginConfigurationErrors
+> Task :react-native-navigation:javaPreCompileReactNative71Release
+> Task :react-native-pager-view:generateReleaseBuildConfig
+> Task :react-native-quick-base64:checkKotlinGradlePluginConfigurationErrors
+> Task :react-native-pager-view:javaPreCompileRelease
+> Task :react-native-quick-base64:generateReleaseBuildConfig
+> Task :react-native-quick-base64:compileReleaseKotlin NO-SOURCE
+> Task :react-native-quick-base64:javaPreCompileRelease
+> Task :react-native-quick-md5:generateReleaseBuildConfig
+> Task :react-native-quick-base64:compileReleaseJavaWithJavac
+> Task :react-native-quick-base64:bundleLibCompileToJarRelease
+> Task :react-native-quick-md5:javaPreCompileRelease
+> Task :react-native-track-player:generateReleaseBuildConfig
+> Task :react-native-quick-md5:compileReleaseJavaWithJavac
+> Task :react-native-quick-md5:bundleLibCompileToJarRelease
+> Task :react-native-track-player:javaPreCompileRelease
+> Task :react-native-vector-icons:generateReleaseBuildConfig
+
+> Task :react-native-track-player:compileReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+
+> Task :react-native-vector-icons:javaPreCompileRelease
+> Task :react-native-track-player:bundleLibCompileToJarRelease
+> Task :app:buildKotlinToolingMetadata
+
+> Task :react-native-vector-icons:compileReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+
+> Task :react-native-vector-icons:bundleLibCompileToJarRelease
+> Task :app:javaPreCompileRelease
+> Task :app:extractProguardFiles
+> Task :react-native-async-storage_async-storage:extractProguardFiles
+> Task :react-native-async-storage_async-storage:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-background-timer:processReleaseJavaRes NO-SOURCE
+> Task :react-native-background-timer:bundleLibRuntimeToJarRelease
+> Task :react-native-background-timer:extractProguardFiles
+> Task :react-native-background-timer:createFullJarRelease
+> Task :react-native-background-timer:generateReleaseLintModel
+> Task :react-native-background-timer:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-clipboard_clipboard:processReleaseJavaRes NO-SOURCE
+> Task :react-native-clipboard_clipboard:bundleLibRuntimeToJarRelease
+> Task :react-native-clipboard_clipboard:extractProguardFiles
+> Task :react-native-clipboard_clipboard:createFullJarRelease
+> Task :react-native-clipboard_clipboard:generateReleaseLintModel
+> Task :react-native-clipboard_clipboard:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-community_slider:processReleaseJavaRes NO-SOURCE
+> Task :react-native-community_slider:bundleLibRuntimeToJarRelease
+> Task :react-native-community_slider:extractProguardFiles
+> Task :react-native-community_slider:createFullJarRelease
+> Task :react-native-community_slider:generateReleaseLintModel
+> Task :react-native-community_slider:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-exception-handler:processReleaseJavaRes NO-SOURCE
+> Task :react-native-exception-handler:bundleLibRuntimeToJarRelease
+> Task :react-native-exception-handler:extractProguardFiles
+> Task :react-native-exception-handler:createFullJarRelease
+> Task :react-native-exception-handler:generateReleaseLintModel
+> Task :react-native-exception-handler:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-file-system:processReleaseJavaRes NO-SOURCE
+> Task :react-native-file-system:bundleLibRuntimeToJarRelease
+> Task :react-native-file-system:extractProguardFiles
+> Task :react-native-file-system:createFullJarRelease
+> Task :react-native-file-system:generateReleaseLintModel
+> Task :react-native-file-system:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-fs:processReleaseJavaRes NO-SOURCE
+> Task :react-native-fs:bundleLibRuntimeToJarRelease
+> Task :react-native-fs:extractProguardFiles
+> Task :react-native-fs:createFullJarRelease
+> Task :react-native-fs:generateReleaseLintModel
+> Task :react-native-fs:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-local-media-metadata:processReleaseJavaRes NO-SOURCE
+> Task :react-native-local-media-metadata:extractProguardFiles
+> Task :react-native-local-media-metadata:generateReleaseLintModel
+> Task :react-native-local-media-metadata:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-navigation:extractProguardFiles
+> Task :react-native-navigation:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-pager-view:extractProguardFiles
+> Task :react-native-pager-view:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-quick-base64:processReleaseJavaRes NO-SOURCE
+> Task :react-native-quick-base64:bundleLibRuntimeToJarRelease
+> Task :react-native-quick-base64:createFullJarRelease
+> Task :react-native-local-media-metadata:bundleLibRuntimeToJarRelease
+> Task :react-native-quick-base64:extractProguardFiles
+> Task :react-native-local-media-metadata:createFullJarRelease
+> Task :react-native-quick-base64:generateReleaseLintModel
+> Task :react-native-quick-base64:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-quick-md5:processReleaseJavaRes NO-SOURCE
+> Task :react-native-quick-md5:bundleLibRuntimeToJarRelease
+> Task :react-native-quick-md5:extractProguardFiles
+> Task :react-native-quick-md5:createFullJarRelease
+> Task :react-native-quick-md5:generateReleaseLintModel
+> Task :react-native-quick-md5:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-track-player:processReleaseJavaRes NO-SOURCE
+> Task :react-native-track-player:bundleLibRuntimeToJarRelease
+> Task :react-native-track-player:extractProguardFiles
+> Task :react-native-track-player:createFullJarRelease
+> Task :react-native-track-player:generateReleaseLintModel
+> Task :react-native-track-player:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-vector-icons:processReleaseJavaRes NO-SOURCE
+> Task :react-native-vector-icons:bundleLibRuntimeToJarRelease
+> Task :react-native-vector-icons:extractProguardFiles
+> Task :react-native-vector-icons:createFullJarRelease
+> Task :react-native-vector-icons:generateReleaseLintModel
+> Task :react-native-vector-icons:prepareLintJarForPublish UP-TO-DATE
+> Task :react-native-async-storage_async-storage:mergeReleaseJniLibFolders
+> Task :react-native-async-storage_async-storage:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-async-storage_async-storage:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-async-storage_async-storage:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :react-native-async-storage_async-storage:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-async-storage_async-storage:mergeReleaseShaders
+> Task :react-native-async-storage_async-storage:compileReleaseShaders NO-SOURCE
+> Task :react-native-async-storage_async-storage:generateReleaseAssets UP-TO-DATE
+> Task :react-native-async-storage_async-storage:packageReleaseAssets
+> Task :react-native-async-storage_async-storage:prepareReleaseArtProfile UP-TO-DATE
+> Task :react-native-pager-view:mergeReleaseJniLibFolders
+> Task :react-native-pager-view:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-pager-view:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-pager-view:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-pager-view:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :react-native-pager-view:mergeReleaseShaders
+> Task :react-native-pager-view:compileReleaseShaders NO-SOURCE
+> Task :react-native-pager-view:generateReleaseAssets UP-TO-DATE
+> Task :react-native-pager-view:packageReleaseAssets
+> Task :react-native-pager-view:prepareReleaseArtProfile UP-TO-DATE
+
+> Task :react-native-async-storage_async-storage:compileReleaseKotlin
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/kotlinPackage/java/com/reactnativecommunity/asyncstorage/AsyncStoragePackage.kt:7:46 'ReactModule' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/kotlinPackage/java/com/reactnativecommunity/asyncstorage/AsyncStoragePackage.kt:28:49 'newInstance(): T!' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/kotlinPackage/java/com/reactnativecommunity/asyncstorage/AsyncStoragePackage.kt:32:34 'ReactModule' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/kotlinPackage/java/com/reactnativecommunity/asyncstorage/AsyncStoragePackage.kt:33:21 'ReactModule' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/kotlinPackage/java/com/reactnativecommunity/asyncstorage/AsyncStoragePackage.kt:36:43 'constructor ReactModuleInfo(String!, String!, Boolean, Boolean, Boolean, Boolean, Boolean)' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/kotlinPackage/java/com/reactnativecommunity/asyncstorage/AsyncStoragePackage.kt:41:37 'hasConstants: Boolean' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/main/java/com/reactnativecommunity/asyncstorage/next/ArgumentHelpers.kt:41:17 Unchecked cast: ArrayList<Any!> to List<String>
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/main/java/com/reactnativecommunity/asyncstorage/next/StorageModule.kt:10:46 'ReactModule' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/main/java/com/reactnativecommunity/asyncstorage/next/StorageModule.kt:20:2 'ReactModule' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/@react-native-async-storage/async-storage/android/src/main/java/com/reactnativecommunity/asyncstorage/next/StorageSupplier.kt:61:69 Type mismatch: inferred type is String? but String was expected
+
+> Task :react-native-pager-view:compileReleaseKotlin
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollEvent.kt:6:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollEvent.kt:21:82 'constructor Event<T : Event<(raw) Event<*>>!>(Int)' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollEvent.kt:27:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollEvent.kt:28:25 'receiveEvent(Int, String!, WritableMap?): Unit' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollStateChangedEvent.kt:6:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollStateChangedEvent.kt:15:89 'constructor Event<T : Event<(raw) Event<*>>!>(Int)' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollStateChangedEvent.kt:20:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageScrollStateChangedEvent.kt:21:25 'receiveEvent(Int, String!, WritableMap?): Unit' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageSelectedEvent.kt:6:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageSelectedEvent.kt:15:69 'constructor Event<T : Event<(raw) Event<*>>!>(Int)' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageSelectedEvent.kt:24:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/event/PageSelectedEvent.kt:25:25 'receiveEvent(Int, String!, WritableMap?): Unit' is deprecated. Deprecated in Java
+
+> Task :react-native-quick-base64:configureCMakeRelWithDebInfo[arm64-v8a]
+C/C++: CMake Warning:
+C/C++:   Manually-specified variables were not used by the project:
+C/C++:     ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES
+
+> Task :react-native-async-storage_async-storage:compileReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+
+> Task :react-native-async-storage_async-storage:bundleLibCompileToJarRelease
+> Task :react-native-pager-view:compileReleaseJavaWithJavac
+> Task :react-native-pager-view:bundleLibCompileToJarRelease
+> Task :react-native-async-storage_async-storage:bundleLibRuntimeToJarRelease
+> Task :react-native-async-storage_async-storage:processReleaseJavaRes
+> Task :react-native-async-storage_async-storage:createFullJarRelease
+> Task :react-native-async-storage_async-storage:generateReleaseLintModel
+> Task :react-native-pager-view:bundleLibRuntimeToJarRelease
+> Task :react-native-pager-view:processReleaseJavaRes
+> Task :react-native-pager-view:createFullJarRelease
+> Task :react-native-pager-view:generateReleaseLintModel
+> Task :react-native-async-storage_async-storage:extractReleaseAnnotations
+> Task :react-native-async-storage_async-storage:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :react-native-async-storage_async-storage:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :react-native-pager-view:extractReleaseAnnotations
+> Task :react-native-pager-view:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :react-native-pager-view:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :react-native-pager-view:mergeReleaseJavaResource
+> Task :react-native-async-storage_async-storage:mergeReleaseJavaResource
+> Task :react-native-quick-base64:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :react-native-async-storage_async-storage:syncReleaseLibJars
+> Task :react-native-async-storage_async-storage:bundleReleaseLocalLintAar
+> Task :react-native-pager-view:syncReleaseLibJars
+> Task :react-native-pager-view:bundleReleaseLocalLintAar
+> Task :react-native-quick-base64:mergeReleaseJniLibFolders
+> Task :react-native-quick-base64:extractDeepLinksForAarRelease
+> Task :react-native-quick-base64:mergeReleaseNativeLibs
+> Task :react-native-quick-base64:extractReleaseAnnotations
+> Task :react-native-quick-base64:mergeReleaseGeneratedProguardFiles
+> Task :react-native-quick-base64:mergeReleaseConsumerProguardFiles
+> Task :react-native-quick-base64:mergeReleaseShaders
+> Task :react-native-quick-base64:compileReleaseShaders NO-SOURCE
+> Task :react-native-quick-base64:generateReleaseAssets UP-TO-DATE
+> Task :react-native-quick-base64:packageReleaseAssets
+> Task :react-native-quick-base64:prepareReleaseArtProfile
+> Task :react-native-quick-base64:mergeReleaseJavaResource
+> Task :react-native-clipboard_clipboard:mergeReleaseJniLibFolders
+> Task :react-native-quick-base64:syncReleaseLibJars
+> Task :react-native-clipboard_clipboard:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-clipboard_clipboard:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-clipboard_clipboard:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-clipboard_clipboard:extractDeepLinksForAarRelease
+> Task :react-native-clipboard_clipboard:extractReleaseAnnotations
+> Task :react-native-clipboard_clipboard:mergeReleaseGeneratedProguardFiles
+> Task :react-native-clipboard_clipboard:mergeReleaseConsumerProguardFiles
+> Task :react-native-clipboard_clipboard:mergeReleaseShaders
+> Task :react-native-clipboard_clipboard:compileReleaseShaders NO-SOURCE
+> Task :react-native-clipboard_clipboard:generateReleaseAssets UP-TO-DATE
+> Task :react-native-clipboard_clipboard:packageReleaseAssets
+> Task :react-native-clipboard_clipboard:prepareReleaseArtProfile
+> Task :react-native-clipboard_clipboard:mergeReleaseJavaResource
+> Task :react-native-community_slider:mergeReleaseJniLibFolders
+> Task :react-native-clipboard_clipboard:syncReleaseLibJars
+> Task :react-native-clipboard_clipboard:bundleReleaseLocalLintAar
+> Task :react-native-community_slider:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-community_slider:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-community_slider:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-community_slider:extractDeepLinksForAarRelease
+> Task :react-native-community_slider:extractReleaseAnnotations
+> Task :react-native-community_slider:mergeReleaseGeneratedProguardFiles
+> Task :react-native-community_slider:mergeReleaseConsumerProguardFiles
+> Task :react-native-community_slider:mergeReleaseShaders
+> Task :react-native-community_slider:compileReleaseShaders NO-SOURCE
+> Task :react-native-community_slider:generateReleaseAssets UP-TO-DATE
+> Task :react-native-quick-base64:stripReleaseDebugSymbols
+> Task :react-native-community_slider:packageReleaseAssets
+> Task :react-native-quick-base64:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-community_slider:prepareReleaseArtProfile
+> Task :react-native-quick-base64:bundleReleaseLocalLintAar
+> Task :react-native-community_slider:mergeReleaseJavaResource
+> Task :react-native-background-timer:mergeReleaseJniLibFolders
+> Task :react-native-community_slider:syncReleaseLibJars
+> Task :react-native-community_slider:bundleReleaseLocalLintAar
+> Task :react-native-background-timer:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-background-timer:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-background-timer:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-background-timer:extractDeepLinksForAarRelease
+> Task :react-native-background-timer:extractReleaseAnnotations
+> Task :react-native-background-timer:mergeReleaseGeneratedProguardFiles
+> Task :react-native-background-timer:mergeReleaseConsumerProguardFiles
+> Task :react-native-background-timer:mergeReleaseShaders
+> Task :react-native-background-timer:compileReleaseShaders NO-SOURCE
+> Task :react-native-background-timer:generateReleaseAssets UP-TO-DATE
+> Task :react-native-background-timer:packageReleaseAssets
+> Task :react-native-background-timer:prepareReleaseArtProfile
+> Task :react-native-background-timer:mergeReleaseJavaResource
+> Task :react-native-exception-handler:mergeReleaseJniLibFolders
+> Task :react-native-background-timer:syncReleaseLibJars
+> Task :react-native-background-timer:bundleReleaseLocalLintAar
+> Task :react-native-exception-handler:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-exception-handler:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-exception-handler:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-exception-handler:extractDeepLinksForAarRelease
+> Task :react-native-exception-handler:extractReleaseAnnotations
+> Task :react-native-exception-handler:mergeReleaseGeneratedProguardFiles
+> Task :react-native-exception-handler:mergeReleaseConsumerProguardFiles
+> Task :react-native-exception-handler:mergeReleaseShaders
+> Task :react-native-exception-handler:compileReleaseShaders NO-SOURCE
+> Task :react-native-exception-handler:generateReleaseAssets UP-TO-DATE
+> Task :react-native-exception-handler:packageReleaseAssets
+> Task :react-native-exception-handler:prepareReleaseArtProfile
+> Task :react-native-exception-handler:mergeReleaseJavaResource
+> Task :react-native-file-system:mergeReleaseJniLibFolders
+> Task :react-native-exception-handler:syncReleaseLibJars
+> Task :react-native-exception-handler:bundleReleaseLocalLintAar
+> Task :react-native-file-system:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-file-system:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-file-system:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-file-system:extractDeepLinksForAarRelease
+> Task :react-native-file-system:extractReleaseAnnotations
+> Task :react-native-file-system:mergeReleaseGeneratedProguardFiles
+> Task :react-native-file-system:mergeReleaseConsumerProguardFiles
+> Task :react-native-file-system:mergeReleaseShaders
+> Task :react-native-file-system:compileReleaseShaders NO-SOURCE
+> Task :react-native-file-system:generateReleaseAssets UP-TO-DATE
+> Task :react-native-file-system:packageReleaseAssets
+> Task :react-native-file-system:prepareReleaseArtProfile
+> Task :react-native-file-system:mergeReleaseJavaResource
+> Task :react-native-fs:mergeReleaseJniLibFolders
+> Task :react-native-file-system:syncReleaseLibJars
+> Task :react-native-file-system:bundleReleaseLocalLintAar
+> Task :react-native-fs:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-fs:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-fs:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-fs:extractDeepLinksForAarRelease
+> Task :react-native-fs:extractReleaseAnnotations
+> Task :react-native-fs:mergeReleaseGeneratedProguardFiles
+> Task :react-native-fs:mergeReleaseConsumerProguardFiles
+> Task :react-native-fs:mergeReleaseShaders
+> Task :react-native-fs:compileReleaseShaders NO-SOURCE
+> Task :react-native-fs:generateReleaseAssets UP-TO-DATE
+> Task :react-native-fs:packageReleaseAssets
+> Task :react-native-fs:prepareReleaseArtProfile
+> Task :react-native-fs:mergeReleaseJavaResource
+> Task :react-native-local-media-metadata:mergeReleaseJniLibFolders
+> Task :react-native-fs:syncReleaseLibJars
+> Task :react-native-fs:bundleReleaseLocalLintAar
+> Task :react-native-local-media-metadata:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-local-media-metadata:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-local-media-metadata:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-local-media-metadata:extractDeepLinksForAarRelease
+> Task :react-native-local-media-metadata:extractReleaseAnnotations
+> Task :react-native-local-media-metadata:mergeReleaseGeneratedProguardFiles
+> Task :react-native-local-media-metadata:mergeReleaseConsumerProguardFiles
+> Task :react-native-local-media-metadata:mergeReleaseShaders
+> Task :react-native-local-media-metadata:compileReleaseShaders NO-SOURCE
+> Task :react-native-local-media-metadata:generateReleaseAssets UP-TO-DATE
+> Task :react-native-local-media-metadata:packageReleaseAssets
+> Task :react-native-local-media-metadata:prepareReleaseArtProfile
+> Task :react-native-local-media-metadata:mergeReleaseJavaResource
+> Task :react-native-navigation:mergeReactNative71ReleaseJniLibFolders
+> Task :react-native-local-media-metadata:syncReleaseLibJars
+> Task :react-native-local-media-metadata:bundleReleaseLocalLintAar
+> Task :react-native-navigation:mergeReactNative71ReleaseNativeLibs NO-SOURCE
+> Task :react-native-navigation:stripReactNative71ReleaseDebugSymbols NO-SOURCE
+> Task :react-native-navigation:copyReactNative71ReleaseJniLibsProjectAndLocalJars
+> Task :react-native-navigation:extractDeepLinksForAarReactNative71Release
+> Task :react-native-navigation:mergeReactNative71ReleaseShaders
+> Task :react-native-navigation:compileReactNative71ReleaseShaders NO-SOURCE
+> Task :react-native-navigation:generateReactNative71ReleaseAssets UP-TO-DATE
+> Task :react-native-navigation:packageReactNative71ReleaseAssets
+> Task :react-native-navigation:prepareReactNative71ReleaseArtProfile
+
+> Task :react-native-quick-md5:configureCMakeRelWithDebInfo[arm64-v8a]
+C/C++: CMake Warning:
+C/C++:   Manually-specified variables were not used by the project:
+C/C++:     ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES
+
+> Task :react-native-quick-md5:buildCMakeRelWithDebInfo[arm64-v8a]
+
+> Task :react-native-quick-md5:configureCMakeRelWithDebInfo[armeabi-v7a]
+C/C++: CMake Warning:
+C/C++:   Manually-specified variables were not used by the project:
+C/C++:     ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES
+
+> Task :react-native-navigation:compileReactNative71ReleaseKotlin
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/Events.kt:5:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/Events.kt:7:51 'constructor Event<T : Event<(raw) Event<*>>!>(Int)' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/Events.kt:17:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/Events.kt:18:25 'receiveEvent(Int, String!, WritableMap?): Unit' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/Events.kt:22:43 'constructor Event<T : Event<(raw) Event<*>>!>(Int)' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/Events.kt:32:44 'RCTEventEmitter' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/Events.kt:33:25 'receiveEvent(Int, String!, WritableMap?): Unit' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/ModalViewManager.kt:11:46 'ReactModule' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/ModalViewManager.kt:30:2 'ReactModule' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/ModalViewManager.kt:116:48 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/react/modal/ModalViewManager.kt:120:13 'getSize(Point!): Unit' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:86:30 'getter for systemUiVisibility: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:88:31 'SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:90:32 'SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:93:18 'setter for systemUiVisibility: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:100:46 'getter for statusBarColor: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:107:28 'getter for statusBarColor: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:114:38 'getter for statusBarColor: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:134:17 'setter for statusBarColor: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:160:52 'getter for navigationBarColor: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/utils/SystemUiUtils.kt:165:20 'setter for navigationBarColor: Int' is deprecated. Deprecated in Java
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/modal/ModalAnimator.kt:51:9 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/modal/ModalAnimator.kt:65:9 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/modal/ModalAnimator.kt:80:9 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/stack/StackAnimator.kt:116:9 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/stack/StackAnimator.kt:223:9 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/stack/topbar/button/ButtonPresenter.kt:74:30 Parameter 'toolbar' is never used
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/stack/topbar/button/ButtonPresenter.kt:206:42 Unnecessary safe call on a non-null receiver of type View
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/viewcontrollers/stack/topbar/button/ButtonPresenter.kt:208:33 Unnecessary non-null assertion (!!) on a non-null receiver of type AccessibilityNodeInfoCompat
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/main/java/com/reactnativenavigation/views/stack/topbar/titlebar/IconBackgroundDrawable.kt:72:13 Condition 'bounds != null' is always 'true'
+w: file:///H:/AIWork2026/lx-music-mobile/node_modules/react-native-navigation/lib/android/app/src/reactNative71/java/com/reactnativenavigation/viewcontrollers/viewcontroller/YellowBoxDelegate.kt:36:16 No cast needed
+
+> Task :react-native-quick-md5:buildCMakeRelWithDebInfo[armeabi-v7a]
+
+> Task :react-native-quick-md5:configureCMakeRelWithDebInfo[x86]
+C/C++: CMake Warning:
+C/C++:   Manually-specified variables were not used by the project:
+C/C++:     ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES
+
+> Task :react-native-navigation:compileReactNative71ReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+
+> Task :react-native-navigation:processReactNative71ReleaseJavaRes
+> Task :react-native-navigation:bundleLibRuntimeToJarReactNative71Release
+> Task :react-native-navigation:bundleLibCompileToJarReactNative71Release
+> Task :react-native-navigation:generateReactNative71ReleaseLintModel
+> Task :app:compileReleaseKotlin NO-SOURCE
+
+> Task :app:compileReleaseJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+
+> Task :react-native-navigation:createFullJarReactNative71Release
+> Task :app:generateReleaseLintVitalReportModel
+> Task :react-native-navigation:extractReactNative71ReleaseAnnotations
+> Task :react-native-navigation:mergeReactNative71ReleaseGeneratedProguardFiles
+> Task :react-native-navigation:mergeReactNative71ReleaseConsumerProguardFiles
+> Task :react-native-navigation:mergeReactNative71ReleaseJavaResource
+> Task :react-native-quick-md5:buildCMakeRelWithDebInfo[x86]
+> Task :react-native-navigation:syncReactNative71ReleaseLibJars
+> Task :react-native-navigation:bundleReactNative71ReleaseLocalLintAar
+
+> Task :react-native-quick-md5:configureCMakeRelWithDebInfo[x86_64]
+C/C++: CMake Warning:
+C/C++:   Manually-specified variables were not used by the project:
+C/C++:     ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES
+
+> Task :react-native-quick-md5:buildCMakeRelWithDebInfo[x86_64]
+> Task :react-native-quick-md5:mergeReleaseJniLibFolders
+> Task :react-native-quick-md5:extractDeepLinksForAarRelease
+> Task :react-native-quick-md5:extractReleaseAnnotations
+> Task :react-native-quick-md5:mergeReleaseGeneratedProguardFiles
+> Task :react-native-quick-md5:mergeReleaseConsumerProguardFiles
+> Task :react-native-quick-md5:mergeReleaseShaders
+> Task :react-native-quick-md5:compileReleaseShaders NO-SOURCE
+> Task :react-native-quick-md5:generateReleaseAssets UP-TO-DATE
+> Task :react-native-quick-md5:packageReleaseAssets
+> Task :react-native-quick-md5:prepareReleaseArtProfile
+> Task :react-native-quick-md5:mergeReleaseNativeLibs
+> Task :react-native-quick-md5:mergeReleaseJavaResource
+> Task :react-native-track-player:mergeReleaseJniLibFolders
+> Task :react-native-quick-md5:syncReleaseLibJars
+> Task :react-native-track-player:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-track-player:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-track-player:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-track-player:extractDeepLinksForAarRelease
+> Task :react-native-track-player:extractReleaseAnnotations
+> Task :react-native-track-player:mergeReleaseGeneratedProguardFiles
+> Task :react-native-track-player:mergeReleaseConsumerProguardFiles
+> Task :react-native-track-player:mergeReleaseShaders
+> Task :react-native-track-player:compileReleaseShaders NO-SOURCE
+> Task :react-native-track-player:generateReleaseAssets UP-TO-DATE
+> Task :react-native-track-player:packageReleaseAssets
+> Task :react-native-track-player:prepareReleaseArtProfile
+> Task :react-native-track-player:mergeReleaseJavaResource
+> Task :react-native-vector-icons:mergeReleaseJniLibFolders
+> Task :react-native-quick-md5:stripReleaseDebugSymbols
+> Task :react-native-track-player:syncReleaseLibJars
+> Task :react-native-quick-md5:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-track-player:bundleReleaseLocalLintAar
+> Task :react-native-quick-md5:bundleReleaseLocalLintAar
+> Task :react-native-vector-icons:mergeReleaseNativeLibs NO-SOURCE
+> Task :react-native-vector-icons:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-vector-icons:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-vector-icons:extractDeepLinksForAarRelease
+> Task :react-native-vector-icons:extractReleaseAnnotations
+> Task :react-native-vector-icons:mergeReleaseGeneratedProguardFiles
+> Task :react-native-vector-icons:mergeReleaseConsumerProguardFiles
+> Task :react-native-vector-icons:mergeReleaseShaders
+> Task :react-native-vector-icons:compileReleaseShaders NO-SOURCE
+> Task :react-native-vector-icons:generateReleaseAssets UP-TO-DATE
+> Task :react-native-vector-icons:packageReleaseAssets
+> Task :react-native-vector-icons:prepareReleaseArtProfile
+> Task :react-native-vector-icons:mergeReleaseJavaResource
+> Task :react-native-vector-icons:syncReleaseLibJars
+> Task :react-native-vector-icons:bundleReleaseLocalLintAar
+> Task :react-native-async-storage_async-storage:writeReleaseLintModelMetadata
+> Task :react-native-background-timer:writeReleaseLintModelMetadata
+> Task :react-native-clipboard_clipboard:writeReleaseLintModelMetadata
+> Task :react-native-community_slider:writeReleaseLintModelMetadata
+> Task :react-native-exception-handler:writeReleaseLintModelMetadata
+> Task :react-native-file-system:writeReleaseLintModelMetadata
+> Task :react-native-fs:writeReleaseLintModelMetadata
+> Task :react-native-local-media-metadata:writeReleaseLintModelMetadata
+> Task :react-native-navigation:writeReactNative71ReleaseLintModelMetadata
+> Task :react-native-pager-view:writeReleaseLintModelMetadata
+> Task :react-native-quick-base64:writeReleaseLintModelMetadata
+> Task :react-native-quick-md5:writeReleaseLintModelMetadata
+> Task :react-native-track-player:writeReleaseLintModelMetadata
+> Task :react-native-vector-icons:writeReleaseLintModelMetadata
+> Task :react-native-async-storage_async-storage:generateReleaseLintVitalModel
+> Task :react-native-background-timer:generateReleaseLintVitalModel
+> Task :react-native-clipboard_clipboard:generateReleaseLintVitalModel
+> Task :react-native-community_slider:generateReleaseLintVitalModel
+> Task :react-native-exception-handler:generateReleaseLintVitalModel
+> Task :react-native-file-system:generateReleaseLintVitalModel
+> Task :react-native-fs:generateReleaseLintVitalModel
+> Task :react-native-local-media-metadata:generateReleaseLintVitalModel
+> Task :react-native-navigation:generateReactNative71ReleaseLintVitalModel
+> Task :react-native-pager-view:generateReleaseLintVitalModel
+> Task :react-native-quick-base64:generateReleaseLintVitalModel
+> Task :react-native-quick-md5:generateReleaseLintVitalModel
+> Task :react-native-track-player:generateReleaseLintVitalModel
+> Task :react-native-vector-icons:generateReleaseLintVitalModel
+> Task :app:mergeReleaseJniLibFolders
+> Task :react-native-async-storage_async-storage:copyReleaseJniLibsProjectOnly
+> Task :react-native-background-timer:copyReleaseJniLibsProjectOnly
+> Task :react-native-clipboard_clipboard:copyReleaseJniLibsProjectOnly
+> Task :react-native-community_slider:copyReleaseJniLibsProjectOnly
+> Task :react-native-exception-handler:copyReleaseJniLibsProjectOnly
+> Task :react-native-file-system:copyReleaseJniLibsProjectOnly
+> Task :react-native-fs:copyReleaseJniLibsProjectOnly
+> Task :react-native-local-media-metadata:copyReleaseJniLibsProjectOnly
+> Task :react-native-navigation:copyReactNative71ReleaseJniLibsProjectOnly
+> Task :react-native-pager-view:copyReleaseJniLibsProjectOnly
+> Task :react-native-quick-base64:copyReleaseJniLibsProjectOnly
+> Task :react-native-track-player:copyReleaseJniLibsProjectOnly
+> Task :react-native-vector-icons:copyReleaseJniLibsProjectOnly
+> Task :react-native-pager-view:exportReleaseConsumerProguardFiles
+> Task :react-native-async-storage_async-storage:exportReleaseConsumerProguardFiles
+> Task :react-native-quick-base64:exportReleaseConsumerProguardFiles
+> Task :react-native-clipboard_clipboard:exportReleaseConsumerProguardFiles
+> Task :react-native-quick-md5:copyReleaseJniLibsProjectOnly
+> Task :react-native-community_slider:exportReleaseConsumerProguardFiles
+> Task :react-native-background-timer:exportReleaseConsumerProguardFiles
+> Task :react-native-exception-handler:exportReleaseConsumerProguardFiles
+> Task :react-native-file-system:exportReleaseConsumerProguardFiles
+> Task :react-native-fs:exportReleaseConsumerProguardFiles
+> Task :react-native-local-media-metadata:exportReleaseConsumerProguardFiles
+> Task :react-native-navigation:exportReactNative71ReleaseConsumerProguardFiles
+> Task :react-native-quick-md5:exportReleaseConsumerProguardFiles
+> Task :react-native-track-player:exportReleaseConsumerProguardFiles
+> Task :react-native-vector-icons:exportReleaseConsumerProguardFiles
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:mergeReleaseArtProfile
+> Task :app:processReleaseJavaRes
+> Task :app:stripReleaseDebugSymbols
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:compressReleaseAssets
+> Task :app:mergeReleaseNativeDebugMetadata
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :react-native-async-storage_async-storage:bundleReleaseAar
+> Task :react-native-async-storage_async-storage:mapReleaseSourceSetPaths
+> Task :app:mergeReleaseJavaResource
+> Task :react-native-async-storage_async-storage:mergeReleaseResources
+> Task :react-native-exception-handler:lintVitalAnalyzeRelease
+> Task :react-native-background-timer:bundleReleaseAar
+> Task :react-native-background-timer:mapReleaseSourceSetPaths
+> Task :react-native-background-timer:lintVitalAnalyzeRelease
+> Task :react-native-async-storage_async-storage:verifyReleaseResources
+> Task :react-native-clipboard_clipboard:lintVitalAnalyzeRelease
+> Task :react-native-community_slider:lintVitalAnalyzeRelease
+> Task :react-native-background-timer:mergeReleaseResources
+> Task :react-native-async-storage_async-storage:assembleRelease
+> Task :react-native-clipboard_clipboard:bundleReleaseAar
+> Task :react-native-clipboard_clipboard:mapReleaseSourceSetPaths
+> Task :react-native-file-system:lintVitalAnalyzeRelease
+> Task :react-native-background-timer:verifyReleaseResources
+> Task :react-native-async-storage_async-storage:lintVitalAnalyzeRelease
+> Task :react-native-clipboard_clipboard:mergeReleaseResources
+> Task :react-native-background-timer:assembleRelease
+> Task :react-native-fs:lintVitalAnalyzeRelease
+> Task :react-native-community_slider:bundleReleaseAar
+> Task :react-native-community_slider:mapReleaseSourceSetPaths
+> Task :react-native-quick-base64:lintVitalAnalyzeRelease
+> Task :react-native-quick-md5:lintVitalAnalyzeRelease
+> Task :react-native-clipboard_clipboard:verifyReleaseResources
+> Task :react-native-community_slider:mergeReleaseResources
+> Task :react-native-clipboard_clipboard:assembleRelease
+> Task :react-native-exception-handler:bundleReleaseAar
+> Task :react-native-exception-handler:mapReleaseSourceSetPaths
+> Task :react-native-community_slider:verifyReleaseResources
+> Task :react-native-pager-view:lintVitalAnalyzeRelease
+> Task :react-native-exception-handler:mergeReleaseResources
+> Task :app:optimizeReleaseResources
+> Task :react-native-community_slider:assembleRelease
+> Task :react-native-file-system:bundleReleaseAar
+> Task :react-native-file-system:mapReleaseSourceSetPaths
+> Task :react-native-exception-handler:verifyReleaseResources
+> Task :react-native-file-system:mergeReleaseResources
+> Task :react-native-exception-handler:assembleRelease
+> Task :react-native-fs:bundleReleaseAar
+> Task :react-native-fs:mapReleaseSourceSetPaths
+> Task :react-native-vector-icons:lintVitalAnalyzeRelease
+> Task :react-native-file-system:verifyReleaseResources
+> Task :react-native-fs:mergeReleaseResources
+> Task :react-native-file-system:assembleRelease
+> Task :react-native-local-media-metadata:bundleReleaseAar
+> Task :react-native-local-media-metadata:mapReleaseSourceSetPaths
+> Task :react-native-fs:verifyReleaseResources
+> Task :react-native-track-player:lintVitalAnalyzeRelease
+> Task :react-native-local-media-metadata:mergeReleaseResources
+> Task :react-native-fs:assembleRelease
+> Task :react-native-local-media-metadata:lintVitalAnalyzeRelease
+> Task :react-native-navigation:bundleReactNative71ReleaseAar
+> Task :react-native-navigation:mapReactNative71ReleaseSourceSetPaths
+> Task :react-native-local-media-metadata:verifyReleaseResources
+> Task :react-native-navigation:mergeReactNative71ReleaseResources
+> Task :react-native-local-media-metadata:assembleRelease
+> Task :react-native-pager-view:bundleReleaseAar
+> Task :react-native-pager-view:mapReleaseSourceSetPaths
+> Task :react-native-navigation:verifyReactNative71ReleaseResources
+> Task :react-native-pager-view:mergeReleaseResources
+> Task :react-native-navigation:assembleReactNative71Release
+> Task :react-native-navigation:assembleRelease
+> Task :react-native-quick-base64:bundleReleaseAar
+> Task :react-native-quick-base64:mapReleaseSourceSetPaths
+> Task :react-native-pager-view:verifyReleaseResources
+> Task :react-native-quick-base64:mergeReleaseResources
+> Task :react-native-pager-view:assembleRelease
+> Task :react-native-quick-md5:bundleReleaseAar
+> Task :react-native-quick-md5:mapReleaseSourceSetPaths
+> Task :react-native-quick-base64:verifyReleaseResources
+> Task :react-native-quick-md5:mergeReleaseResources
+> Task :react-native-quick-base64:assembleRelease
+> Task :react-native-track-player:bundleReleaseAar
+> Task :react-native-track-player:mapReleaseSourceSetPaths
+> Task :react-native-quick-md5:verifyReleaseResources
+> Task :react-native-track-player:mergeReleaseResources
+> Task :react-native-quick-md5:assembleRelease
+> Task :react-native-vector-icons:bundleReleaseAar
+> Task :react-native-vector-icons:mapReleaseSourceSetPaths
+> Task :react-native-track-player:verifyReleaseResources
+> Task :app:minifyReleaseWithR8
+> Task :react-native-vector-icons:mergeReleaseResources
+> Task :react-native-track-player:assembleRelease
+> Task :react-native-navigation:lintVitalAnalyzeReactNative71Release
+> Task :react-native-vector-icons:verifyReleaseResources
+> Task :react-native-vector-icons:assembleRelease
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 27s
+629 actionable tasks: 607 executed, 22 up-to-date
