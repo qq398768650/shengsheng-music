@@ -11,3 +11,13 @@ export const BUILTIN_USER_API_SCRIPT = "/*!\n * @name         星海音乐源\n 
  * 不带版本号的 xinghai-music-source.js 是 2025 年的 v2.3.0 老版，别用。
  */
 export const BUILTIN_USER_API_PAGE = 'https://zrcdy.dpdns.org/lx/vers.php'
+
+/**
+ * 兜底镜像：官方下载页解析不出来时（被劫持 / 页面改版 / 地区不通），
+ * 直接拉本项目仓库 synced 的那一份。提交新脚本前先同步 publish/xinghai-music-source.js。
+ */
+export const BUILTIN_USER_API_MIRRORS = [
+  'https://ghfast.top/https://raw.githubusercontent.com/qq398768650/shengsheng-music/HEAD/publish/xinghai-music-source.js',
+  'https://gh-proxy.com/https://raw.githubusercontent.com/qq398768650/shengsheng-music/HEAD/publish/xinghai-music-source.js',
+  'https://cdn.jsdelivr.net/gh/qq398768650/shengsheng-music@main/publish/xinghai-music-source.js',
+]

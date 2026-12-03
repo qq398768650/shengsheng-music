@@ -1,5 +1,5 @@
 import { type InitParams, onScriptAction, sendAction, type ResponseParams, type UpdateInfoParams, type RequestParams } from '@/utils/nativeModules/userApi'
-import { log, setUserApiList, setUserApiStatus } from '@/core/userApi'
+import { log, refreshBuiltinUserApiIfNewer, setUserApiList, setUserApiStatus } from '@/core/userApi'
 import { setApiSource } from '@/core/apiSource'
 import { BUILTIN_USER_API_NAME, BUILTIN_USER_API_PAGE, BUILTIN_USER_API_SCRIPT } from '@/config/builtinUserApi'
 import settingState from '@/store/setting/state'
@@ -278,6 +278,16 @@ export default async(setting: LX.AppSetting) => {
       }
       const activeId = settingState.setting['common.apiSource']
       if (!activeId || !list.some(api => api.id === activeId)) setApiSource(target.id)
+
+      // 随包分发的脚本会过时：启动后静默查一次，官方发新版就直接换掉，不用等重装
+      setTimeout(() => {
+        void refreshBuiltinUserApiIfNewer().then(changed => {
+          if (!changed) return
+          if (settingState.setting['common.apiSource'] === target.id) setApiSource(target.id)
+        }).catch(err => {
+          log.warn(`builtin user api auto update failed: ${(err as Error).message}`)
+        })
+      }, 8000)
     } catch (err) {
       log.warn(`default user api init failed: ${(err as Error).message}`)
     }

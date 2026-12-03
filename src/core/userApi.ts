@@ -1,5 +1,5 @@
 import { USER_API_SCRIPT_MAX_SIZE } from '@/config/constant'
-import { BUILTIN_USER_API_NAME, BUILTIN_USER_API_PAGE } from '@/config/builtinUserApi'
+import { BUILTIN_USER_API_MIRRORS, BUILTIN_USER_API_NAME, BUILTIN_USER_API_PAGE } from '@/config/builtinUserApi'
 import { action, state } from '@/store/userApi'
 import { addUserApi, getUserApiScript, removeUserApi as removeUserApiFromStore, setUserApiAllowShowUpdateAlert as setUserApiAllowShowUpdateAlertFromStore, updateUserApiScript } from '@/utils/data'
 import { destroy, loadScript } from '@/utils/nativeModules/userApi'
@@ -36,10 +36,9 @@ export const importUserApi = async(script: string, url?: string) => {
 }
 
 /** 内置音源：官方只有「下载中心」页面 + 一堆带版本号的文件，得自己挑最高的那份 */
-const resolveBuiltinScriptUrl = async(): Promise<string> => {
-  const html = String(await httpFetch(BUILTIN_USER_API_PAGE).promise.then(resp => resp.body))
+const pickNewestScriptUrl = (html: string): string | null => {
   const re = /https?:\/\/[^"'\s]*xinghai-music-sourcev(\d+)\.(\d+)\.(\d+)\.js/g
-  let bestUrl = ''
+  let bestUrl: string | null = null
   let bestVer = [-1, -1, -1]
   let match = re.exec(html)
   while (match != null) {
@@ -53,23 +52,101 @@ const resolveBuiltinScriptUrl = async(): Promise<string> => {
     }
     match = re.exec(html)
   }
-  if (!bestUrl) throw new Error('下载页里没找到音源脚本链接')
   return bestUrl
+}
+
+const readText = async(url: string): Promise<string> => {
+  const resp = await httpFetch(url).promise
+  const body = resp.body as unknown
+  if (typeof body === 'string') return body
+  // 极少数情况下响应被当 JSON 解析了，退回原始序列化，别直接 [object Object]
+  try { return JSON.stringify(body) } catch { return String(body) }
+}
+
+/** 拉内置音源脚本：先解析官方下载页，页面上挑不出来就用仓库镜像兜底 */
+const fetchBuiltinScript = async(): Promise<string> => {
+  const problems: string[] = []
+  try {
+    const html = await readText(BUILTIN_USER_API_PAGE)
+    const url = pickNewestScriptUrl(html)
+    if (url) {
+      const script = await readText(url)
+      if (script.length < USER_API_SCRIPT_MAX_SIZE) return script
+      problems.push(`脚本过大(${script.length})`)
+    } else {
+      problems.push(`下载页未匹配到链接(页面 ${html.length} 字节: ${html.slice(0, 80).replace(/\s+/g, ' ')})`)
+    }
+  } catch (err) {
+    problems.push(`下载页请求失败: ${(err as Error).message}`)
+  }
+  for (const mirror of BUILTIN_USER_API_MIRRORS) {
+    try {
+      const script = await readText(mirror)
+      if (script.includes('@version') && script.length < USER_API_SCRIPT_MAX_SIZE) return script
+      problems.push(`镜像内容异常(${mirror.slice(0, 40)}…)`)
+    } catch (err) {
+      problems.push(`镜像失败: ${(err as Error).message}`)
+    }
+  }
+  log.warn(`[builtin api] 拉取失败: ${problems.join('；')}`)
+  throw new Error(problems.join('；'))
 }
 
 /** 按导入时缓存的链接重抓脚本并覆盖本地，不切源；是否重载交给 apiSource 层 */
 export const refreshUserApi = async(id: string): Promise<LX.UserApi.UserApiInfo> => {
   const target = state.list.find(api => api.id === id)
   if (!target) throw new Error('api not found')
-  const url = target.name === BUILTIN_USER_API_NAME
-    ? await resolveBuiltinScriptUrl()
-    : target.importUrl
-  if (!url) throw new Error('No cached import URL')
-  const script = await httpFetch(url).promise.then(resp => resp.body) as string
+  let script: string
+  if (target.name === BUILTIN_USER_API_NAME) {
+    script = await fetchBuiltinScript()
+  } else {
+    if (!target.importUrl) throw new Error('No cached import URL')
+    script = await readText(target.importUrl)
+  }
   if (script.length > USER_API_SCRIPT_MAX_SIZE) throw new Error('Script too large')
   const updated = await updateUserApiScript(id, script)
   action.setUserApiList(state.list.map(api => api.id === id ? updated : api))
   return updated
+}
+
+const parseScriptVersion = (ver?: string): number[] | null => {
+  if (!ver) return null
+  const m = /(\d+)\.(\d+)\.(\d+)/.exec(ver)
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null
+}
+
+const compareVersion = (a: number[], b: number[]) => {
+  for (let i = 0; i < 3; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i]
+  }
+  return 0
+}
+
+/**
+ * 内置音源启动自检：官方发了新版就悄悄换掉本地那份。
+ * 返回 true 表示脚本被替换过，调用方决定要不要重载当前源。
+ */
+export const refreshBuiltinUserApiIfNewer = async(): Promise<boolean> => {
+  const target = state.list.find(api => api.name === BUILTIN_USER_API_NAME)
+  if (!target) return false
+  let script: string
+  try {
+    script = await fetchBuiltinScript()
+  } catch (err) {
+    log.warn(`[builtin api] 检查更新失败: ${(err as Error).message}`)
+    return false
+  }
+  const next = parseScriptVersion(/@version\s+(\S+)/.exec(script)?.[1])
+  const prev = parseScriptVersion(target.version)
+  if (!next) {
+    log.warn('[builtin api] 远端脚本没有版本号，跳过更新')
+    return false
+  }
+  if (prev && compareVersion(next, prev) <= 0) return false
+  const updated = await updateUserApiScript(target.id, script)
+  action.setUserApiList(state.list.map(api => api.id === target.id ? updated : api))
+  log.info(`[builtin api] 已更新到 v${next.join('.')}`)
+  return true
 }
 
 export const removeUserApi = async(ids: string[]) => {
