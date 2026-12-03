@@ -610,6 +610,20 @@ export const updateUserApiScript = async(id: string, script: string): Promise<LX
   }
   return updated
 }
+/** 给已有音源补写/更新导入链接（内置音源从无链接升级到有链接时用），值没变就不落盘 */
+export const setUserApiImportUrl = async(id: string, url: string): Promise<LX.UserApi.UserApiInfo | null> => {
+  const trimmedUrl = url.trim()
+  if (!/^https?:\/\//.test(trimmedUrl)) return null
+  const index = userApis.findIndex(api => api.id === id)
+  if (index < 0) return null
+  const prev = userApis[index]
+  const importUrl = trimmedUrl.slice(0, 2048)
+  if (prev.importUrl === importUrl) return prev
+  const updated: LX.UserApi.UserApiInfo = { ...prev, importUrl }
+  userApis[index] = updated
+  await saveData(userApiPrefix, userApis)
+  return updated
+}
 export const removeUserApi = async(ids: string[]) => {
   if (!userApis) return []
   const _ids: string[] = []

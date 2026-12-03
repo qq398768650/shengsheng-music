@@ -1,11 +1,11 @@
 import { type InitParams, onScriptAction, sendAction, type ResponseParams, type UpdateInfoParams, type RequestParams } from '@/utils/nativeModules/userApi'
 import { log, setUserApiList, setUserApiStatus } from '@/core/userApi'
 import { setApiSource } from '@/core/apiSource'
-import { BUILTIN_USER_API_NAME, BUILTIN_USER_API_SCRIPT } from '@/config/builtinUserApi'
+import { BUILTIN_USER_API_NAME, BUILTIN_USER_API_PAGE, BUILTIN_USER_API_SCRIPT } from '@/config/builtinUserApi'
 import settingState from '@/store/setting/state'
 import BackgroundTimer from 'react-native-background-timer'
 import { fetchData } from './request'
-import { addUserApi, getUserApiList } from '@/utils/data'
+import { addUserApi, getUserApiList, setUserApiImportUrl } from '@/utils/data'
 import { confirmDialog, openUrl, tipDialog } from '@/utils/tools'
 
 
@@ -263,9 +263,18 @@ export default async(setting: LX.AppSetting) => {
       let list = await getUserApiList()
       let target = list.find(api => api.name === BUILTIN_USER_API_NAME)
       if (!target) {
-        target = await addUserApi(BUILTIN_USER_API_SCRIPT)
+        // 带上刷新地址：音源行上就有「刷新」钮，点一下从本项目仓库拉最新脚本
+        target = await addUserApi(BUILTIN_USER_API_SCRIPT, BUILTIN_USER_API_PAGE)
         list = await getUserApiList()
         setUserApiList(list)
+      } else if (!target.importUrl) {
+        // 旧版本装进来的内置源没链接：补写一次，老用户也能用刷新
+        const patched = await setUserApiImportUrl(target.id, BUILTIN_USER_API_PAGE)
+        if (patched) {
+          target = patched
+          list = await getUserApiList()
+          setUserApiList(list)
+        }
       }
       const activeId = settingState.setting['common.apiSource']
       if (!activeId || !list.some(api => api.id === activeId)) setApiSource(target.id)
