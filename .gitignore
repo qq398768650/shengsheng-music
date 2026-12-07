@@ -71,3 +71,4 @@ buck-out/
 /new_design
 
 *.log
+dist/
