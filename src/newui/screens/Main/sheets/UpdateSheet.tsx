@@ -50,6 +50,14 @@ export const UpdateSheet = memo(({ visible, onClose, bottomInset }: UpdateSheetP
         {release.desc || '本次更新包含若干优化与修复。'}
       </Text>
 
+      {state.note
+        ? (
+          <Text style={[styles.note, { color: theme.colors.text3 }]}>
+            {state.note}
+          </Text>
+        )
+        : null}
+
       {downloading
         ? (
           <View style={styles.progressWrap}>
@@ -108,6 +116,11 @@ const styles = StyleSheet.create({
   },
   progressWrap: {
     marginTop: 16,
+  },
+  note: {
+    marginTop: 10,
+    fontSize: FONT_SIZE.caption,
+    lineHeight: 18,
   },
   track: {
     height: 6,

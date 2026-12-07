@@ -27,6 +27,8 @@ export interface AppUpdateState {
   visible: boolean
   loaded: number
   total: number
+  /** 增量失败原因（回退全量时展示，便于定位） */
+  note: string
 }
 
 let state: AppUpdateState = {
@@ -35,6 +37,7 @@ let state: AppUpdateState = {
   visible: false,
   loaded: 0,
   total: 0,
+  note: '',
 }
 
 const listeners = new Set<() => void>()
@@ -80,6 +83,7 @@ export const checkAppUpdate = async(manual = false): Promise<'latest' | 'availab
       visible: true,
       loaded: 0,
       total: 0,
+      note: '',
     })
     return 'available'
   } catch {
@@ -93,9 +97,12 @@ export const checkAppUpdate = async(manual = false): Promise<'latest' | 'availab
 export const downloadAppUpdate = (): void => {
   const release = state.release
   if (!release || state.phase == 'downloading') return
-  patch({ phase: 'downloading', loaded: 0, total: 0 })
+  patch({ phase: 'downloading', loaded: 0, total: 0, note: '' })
   void downloadNewVersion(release.version, (total, loaded) => {
     patch({ total, loaded })
+  }, (message) => {
+    // 增量失败会立刻回退全量，把原因留在浮层上
+    patch({ note: `增量更新失败：${message}` })
   }).then(() => {
     // 系统安装界面已经顶上来，浮层到此收尾
     patch({ phase: 'idle', visible: false })

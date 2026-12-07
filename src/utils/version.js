@@ -114,7 +114,7 @@ const downloadWithMirrors = (url, savePath, onDownload) => {
   return downloadOnce(0)
 }
 
-export const downloadNewVersion = async(version, onDownload = noop) => {
+export const downloadNewVersion = async(version, onDownload = noop, onIncrementFail = null) => {
   const abi = await getTargetAbi()
   const releaseBase = `https://github.com/${author.name}/${name}/releases/download/v${version}`
 
@@ -132,7 +132,9 @@ export const downloadNewVersion = async(version, onDownload = noop) => {
       apkSavePath = newApkPath
       return await updateApp()
     } catch (err) {
-      console.log('[update] 增量更新不可用，回退全量:', err?.message ?? err)
+      const message = err?.message ?? String(err)
+      console.log('[update] 增量更新不可用，回退全量:', message)
+      if (onIncrementFail) onIncrementFail(message)
     }
   }
 
