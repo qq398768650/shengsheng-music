@@ -55,22 +55,36 @@ const pickNewestScriptUrl = (html: string): string | null => {
   return bestUrl
 }
 
-const readText = async(url: string): Promise<string> => {
-  const resp = await httpFetch(url).promise
+const readText = async(url: string, timeout = 30000): Promise<string> => {
+  const resp = await httpFetch(url, { method: 'get', timeout }).promise
   const body = resp.body as unknown
   if (typeof body === 'string') return body
   // 极少数情况下响应被当 JSON 解析了，退回原始序列化，别直接 [object Object]
   try { return JSON.stringify(body) } catch { return String(body) }
 }
 
+/** 官方下载站经常十秒以上才吐数据，默认 15s 太紧，失败再补两次 */
+const readTextWithRetry = async(url: string, retry = 2): Promise<string> => {
+  let lastErr: unknown
+  for (let i = 0; i <= retry; i++) {
+    try {
+      return await readText(url)
+    } catch (err) {
+      lastErr = err
+      writeLog.warn(`[builtin api] 请求失败(${i + 1}/${retry + 1}): ${url} - ${(err as Error).message}`)
+    }
+  }
+  throw lastErr
+}
+
 /** 拉内置音源脚本：先解析官方下载页，页面上挑不出来就用仓库镜像兜底 */
 const fetchBuiltinScript = async(): Promise<string> => {
   const problems: string[] = []
   try {
-    const html = await readText(BUILTIN_USER_API_PAGE)
+    const html = await readTextWithRetry(BUILTIN_USER_API_PAGE)
     const url = pickNewestScriptUrl(html)
     if (url) {
-      const script = await readText(url)
+      const script = await readTextWithRetry(url)
       if (script.length < USER_API_SCRIPT_MAX_SIZE) return script
       problems.push(`脚本过大(${script.length})`)
     } else {
@@ -81,14 +95,14 @@ const fetchBuiltinScript = async(): Promise<string> => {
   }
   for (const mirror of BUILTIN_USER_API_MIRRORS) {
     try {
-      const script = await readText(mirror)
+      const script = await readTextWithRetry(mirror)
       if (script.includes('@version') && script.length < USER_API_SCRIPT_MAX_SIZE) return script
       problems.push(`镜像内容异常(${mirror.slice(0, 40)}…)`)
     } catch (err) {
       problems.push(`镜像失败: ${(err as Error).message}`)
     }
   }
-  log.warn(`[builtin api] 拉取失败: ${problems.join('；')}`)
+  writeLog.warn(`[builtin api] 拉取失败: ${problems.join('；')}`)
   throw new Error(problems.join('；'))
 }
 
@@ -133,13 +147,13 @@ export const refreshBuiltinUserApiIfNewer = async(): Promise<boolean> => {
   try {
     script = await fetchBuiltinScript()
   } catch (err) {
-    log.warn(`[builtin api] 检查更新失败: ${(err as Error).message}`)
+    writeLog.warn(`[builtin api] 检查更新失败: ${(err as Error).message}`)
     return false
   }
   const next = parseScriptVersion(/@version\s+(\S+)/.exec(script)?.[1])
   const prev = parseScriptVersion(target.version)
   if (!next) {
-    log.warn('[builtin api] 远端脚本没有版本号，跳过更新')
+    writeLog.warn('[builtin api] 远端脚本没有版本号，跳过更新')
     return false
   }
   if (prev && compareVersion(next, prev) <= 0) return false

@@ -1,5 +1,5 @@
 import { type InitParams, onScriptAction, sendAction, type ResponseParams, type UpdateInfoParams, type RequestParams } from '@/utils/nativeModules/userApi'
-import { log, refreshBuiltinUserApiIfNewer, setUserApiList, setUserApiStatus } from '@/core/userApi'
+import { log, refreshBuiltinUserApiIfNewer, refreshUserApi, setUserApiList, setUserApiStatus } from '@/core/userApi'
 import { setApiSource } from '@/core/apiSource'
 import { BUILTIN_USER_API_NAME, BUILTIN_USER_API_PAGE, BUILTIN_USER_API_SCRIPT } from '@/config/builtinUserApi'
 import settingState from '@/store/setting/state'
@@ -191,7 +191,36 @@ export default async(setting: LX.AppSetting) => {
     }
     if (!global.lx.apiInitPromise[1]) global.lx.apiInitPromise[2](status)
   }
-  const showUpdateAlert = ({ name, log, updateUrl }: UpdateInfoParams) => {
+  let builtinUpdatePrompted = false
+  const showUpdateAlert = ({ name, log: updateLog, updateUrl }: UpdateInfoParams) => {
+    // 内置源不跳网页：脚本给的 update_url 指向的域名经常解析不了，
+    // 直接就地拉最新脚本，跳浏览器只会得到一个打不开的页面
+    if (name == BUILTIN_USER_API_NAME) {
+      if (builtinUpdatePrompted) return
+      builtinUpdatePrompted = true
+      void confirmDialog({
+        message: `${global.i18n.t('user_api_update_alert', { name })}\n${updateLog}`,
+        confirmButtonText: '立即更新',
+        cancelButtonText: global.i18n.t('close'),
+      }).then(async(confirm) => {
+        if (!confirm) {
+          builtinUpdatePrompted = false
+          return
+        }
+        const list = await getUserApiList()
+        const target = list.find(api => api.name == BUILTIN_USER_API_NAME)
+        if (!target) return
+        try {
+          await refreshUserApi(target.id)
+          if (settingState.setting['common.apiSource'] == target.id) setApiSource(target.id)
+          void tipDialog({ message: '音源已更新到最新版本', btnText: global.i18n.t('ok') })
+        } catch (err: any) {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-argument
+          void tipDialog({ message: `更新失败：${String(err?.message ?? err)}`, btnText: global.i18n.t('ok') })
+        }
+      })
+      return
+    }
     if (updateUrl) {
       void confirmDialog({
         message: `${global.i18n.t('user_api_update_alert', { name })}\n${log}`,

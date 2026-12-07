@@ -2,6 +2,7 @@ package cn.toside.music.mobile.utils;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -173,12 +174,26 @@ public class UtilsModule extends ReactContextBaseJavaModule {
         return;
         // throw e;
       }
-      Intent installApp = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+      // ACTION_INSTALL_PACKAGE 自 API 29 起废弃，Android 14+ 的包安装器不再响应它，
+      // 系统会退化成「用其他应用打开」，用户点浏览器就是一个打不开的 content:// 页面。
+      // 正确做法：ACTION_VIEW + 显式 MIME。
+      Intent installApp = new Intent(Intent.ACTION_VIEW);
       installApp.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
       installApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      installApp.setData(contentUri);
+      installApp.setDataAndType(contentUri, "application/vnd.android.package-archive");
       installApp.putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, reactContext.getApplicationInfo().packageName);
-      reactContext.startActivity(installApp);
+      try {
+        reactContext.startActivity(installApp);
+      } catch (ActivityNotFoundException e) {
+        // 极少数 ROM 只认旧 action，兜底一次
+        Log.w("Utils", "ACTION_VIEW install failed, fallback to ACTION_INSTALL_PACKAGE", e);
+        Intent legacy = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+        legacy.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        legacy.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        legacy.setData(contentUri);
+        legacy.putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, reactContext.getApplicationInfo().packageName);
+        reactContext.startActivity(legacy);
+      }
       promise.resolve(null);
     } else {
       // Old APIs do not handle content:// URIs, so use an old file:// style
