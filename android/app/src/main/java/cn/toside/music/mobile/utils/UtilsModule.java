@@ -42,7 +42,9 @@ import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.bridge.WritableNativeArray;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -247,6 +249,29 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     } catch (Exception e) {
       Log.e("Utils", "applyPatch failed", e);
       promise.reject("Utils", "applyPatch: " + e.getMessage());
+    }
+  }
+
+  /** 计算文件 MD5：增量更新下载补丁前，先确认本机 APK 与补丁基准一致 */
+  @ReactMethod
+  public void getFileMd5(String filePath, Promise promise) {
+    FileInputStream fis = null;
+    try {
+      MessageDigest md = MessageDigest.getInstance("MD5");
+      fis = new FileInputStream(filePath);
+      byte[] buf = new byte[8192];
+      int len;
+      while ((len = fis.read(buf)) != -1) md.update(buf, 0, len);
+      byte[] digest = md.digest();
+      StringBuilder sb = new StringBuilder(digest.length * 2);
+      for (byte b : digest) sb.append(String.format(Locale.ROOT, "%02x", b));
+      promise.resolve(sb.toString());
+    } catch (Exception e) {
+      promise.reject("Utils", "getFileMd5: " + e.getMessage());
+    } finally {
+      if (fis != null) {
+        try { fis.close(); } catch (Exception ignored) {}
+      }
     }
   }
 

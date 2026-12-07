@@ -11,6 +11,9 @@ export const installApk = (filePath: string, fileProviderAuthority: string) => U
 /** 当前已安装 APK 的路径（增量更新拿它当旧文件） */
 export const getApkPath = UtilsModule.getApkPath as () => Promise<string>
 
+/** 计算文件 MD5（增量更新校验补丁基准） */
+export const getFileMd5 = UtilsModule.getFileMd5 as (filePath: string) => Promise<string>
+
 /** 读取任意 APK 文件里声明的 versionCode；解析失败返回 null */
 export const getApkVersionCode = UtilsModule.getApkVersionCode as (apkPath: string) => Promise<number | null>
 

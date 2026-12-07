@@ -1,7 +1,7 @@
 import { httpGet } from '@/utils/request'
 import { author, name, version as currentVersion } from '../../package.json'
 import { downloadFile, stopDownload, temporaryDirectoryPath } from '@/utils/fs'
-import { getApkPath, getApkVersionCode, getSupportedAbis, installApk, applyPatch } from '@/utils/nativeModules/utils'
+import { getApkPath, getApkVersionCode, getFileMd5, getSupportedAbis, installApk, applyPatch } from '@/utils/nativeModules/utils'
 import { APP_PROVIDER_NAME } from '@/config/constant'
 
 /** 更新包下载镜像（按顺序回退；空串 = 直连 GitHub） */
@@ -88,11 +88,22 @@ const getTargetAbi = async() => {
   return abis[abis.length - 1]
 }
 let downloadJobId = null
+let downloadCancelled = false
 const noop = (total, download) => {}
 let apkSavePath
 
+/** 取消正在进行的更新下载（增量、全量、换镜像重试都会立刻停下） */
+export const cancelUpdateDownload = () => {
+  downloadCancelled = true
+  if (downloadJobId) {
+    stopDownload(downloadJobId)
+    downloadJobId = null
+  }
+}
+
 const downloadWithMirrors = (url, savePath, onDownload) => {
   const downloadOnce = (index) => {
+    if (downloadCancelled) return Promise.reject(new Error('cancelled'))
     const { jobId, promise } = downloadFile(downloadMirrors[index] + url, savePath, {
       progressInterval: 500,
       connectionTimeout: 20000,
@@ -106,6 +117,7 @@ const downloadWithMirrors = (url, savePath, onDownload) => {
     })
     downloadJobId = jobId
     return promise.catch((err) => {
+      if (downloadCancelled) throw new Error('cancelled')
       if (index + 1 >= downloadMirrors.length) throw err
       onDownload(0, 0)
       return downloadOnce(index + 1)
@@ -114,10 +126,19 @@ const downloadWithMirrors = (url, savePath, onDownload) => {
   return downloadOnce(0)
 }
 
-export const downloadNewVersion = async(version, onDownload = noop, onIncrementFail = null) => {
+/**
+ * 下载新版本并唤起安装器。
+ * @param {string} version 目标版本
+ * @param {(total: number, loaded: number) => void} onDownload 进度回调
+ * @param {(message: string) => void | null} onIncrementFail 增量失败回调（回退全量前）
+ * @param {{ version: string, md5?: Record<string, string> } | null} patchBase 补丁基准
+ *   （version.json 里的 patchBase：本机 APK 与它不一致时直接走全量）
+ */
+export const downloadNewVersion = async(version, onDownload = noop, onIncrementFail = null, patchBase = null) => {
   const abi = await getTargetAbi()
   const releaseBase = `https://github.com/${author.name}/${name}/releases/download/v${version}`
 
+  downloadCancelled = false
   if (downloadJobId) stopDownload(downloadJobId)
 
   // 1. 增量：只拉 from→to 的 BSDIFF40 补丁，本地和已安装的 APK 合成
@@ -125,6 +146,13 @@ export const downloadNewVersion = async(version, onDownload = noop, onIncrementF
     const patchPath = temporaryDirectoryPath + '/shengsheng-music.patch'
     const newApkPath = temporaryDirectoryPath + '/shengsheng-music-new.apk'
     try {
+      // 本机 APK 与补丁基准不符时直接全量：省得白下补丁、合成出坏包再报错
+      if (patchBase && patchBase.version == currentVersion) {
+        const expect = patchBase.md5?.[abi]
+        if (expect && await getFileMd5(await getApkPath()) != expect) {
+          throw new Error('本机安装包与补丁基准不一致')
+        }
+      }
       await downloadWithMirrors(`${releaseBase}/patch-v${currentVersion}-to-v${version}-${abi}.bin`, patchPath, onDownload)
       await applyPatch(await getApkPath(), patchPath, newApkPath)
       // 合成结果必须能被系统正确解析出版本号，否则按失败处理回退全量
@@ -132,6 +160,7 @@ export const downloadNewVersion = async(version, onDownload = noop, onIncrementF
       apkSavePath = newApkPath
       return await updateApp()
     } catch (err) {
+      if (downloadCancelled) throw new Error('cancelled')
       const message = err?.message ?? String(err)
       console.log('[update] 增量更新不可用，回退全量:', message)
       if (onIncrementFail) onIncrementFail(message)

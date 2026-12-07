@@ -8,13 +8,15 @@ import { useSyncExternalStore } from 'react'
 
 import { compareVer } from '@/utils'
 import { getIgnoreVersion, saveIgnoreVersion } from '@/utils/data'
-import { downloadNewVersion, getVersionInfo } from '@/utils/version'
+import { cancelUpdateDownload, downloadNewVersion, getVersionInfo } from '@/utils/version'
 
 import { NEW_UI_APP_VERSION } from '@/newui/const'
 
 export interface AppRelease {
   version: string
   desc: string
+  /** 补丁基准：本机 APK 与它不一致时 app 内直接走全量，不下补丁 */
+  patchBase?: { version: string, md5?: Record<string, string> } | null
 }
 
 /** idle 空闲 / checking 查询中 / available 有待装版本 / downloading 下载包 / error 查询失败 */
@@ -68,7 +70,7 @@ export const checkAppUpdate = async(manual = false): Promise<'latest' | 'availab
   if (state.phase == 'checking' || state.phase == 'downloading') return 'error'
   patch({ phase: 'checking' })
   try {
-    const { version, desc } = await getVersionInfo()
+    const { version, desc, patchBase } = await getVersionInfo()
     if (compareVer(NEW_UI_APP_VERSION, version) != -1) {
       patch({ phase: 'idle', release: null })
       return 'latest'
@@ -79,7 +81,7 @@ export const checkAppUpdate = async(manual = false): Promise<'latest' | 'availab
     }
     patch({
       phase: 'available',
-      release: { version, desc: desc || '' },
+      release: { version, desc: desc || '', patchBase: patchBase || null },
       visible: true,
       loaded: 0,
       total: 0,
@@ -103,12 +105,22 @@ export const downloadAppUpdate = (): void => {
   }, (message) => {
     // 增量失败会立刻回退全量，把原因留在浮层上
     patch({ note: `增量更新失败：${message}` })
-  }).then(() => {
+  }, release.patchBase ?? null).then(() => {
     // 系统安装界面已经顶上来，浮层到此收尾
     patch({ phase: 'idle', visible: false })
-  }).catch(() => {
-    patch({ phase: 'available' })
+  }).catch((err) => {
+    if ((err?.message ?? String(err)) === 'cancelled') {
+      patch({ phase: 'available', note: '', loaded: 0, total: 0 })
+      return
+    }
+    patch({ phase: 'available', note: `更新失败：${err?.message ?? String(err)}` })
   })
+}
+
+/** 取消下载：停掉网络请求并回到「可点立即更新」状态 */
+export const cancelAppUpdateDownload = (): void => {
+  if (state.phase != 'downloading') return
+  cancelUpdateDownload()
 }
 
 export const dismissAppUpdate = (): void => {

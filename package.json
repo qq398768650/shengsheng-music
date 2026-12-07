@@ -1,7 +1,7 @@
 {
   "name": "shengsheng-music",
-  "version": "2.0.6",
-  "versionCode": 20006,
+  "version": "2.0.7",
+  "versionCode": 20007,
   "private": true,
   "scripts": {
     "dev": "react-native run-android --active-arch-only",

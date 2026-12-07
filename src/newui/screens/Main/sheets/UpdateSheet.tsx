@@ -5,6 +5,7 @@ import { GhostButton, Sheet } from '@/newui/components'
 import { NEW_UI_APP_VERSION } from '@/newui/const'
 import { FONT_SIZE, FONT_WEIGHT, useTheme } from '@/newui/theme'
 import {
+  cancelAppUpdateDownload,
   downloadAppUpdate,
   ignoreAppUpdate,
   useAppUpdateState,
@@ -79,10 +80,9 @@ export const UpdateSheet = memo(({ visible, onClose, bottomInset }: UpdateSheetP
         : null}
 
       <GhostButton
-        label={downloading ? '下载中…' : '立即更新'}
-        solid
-        disabled={downloading}
-        onPress={downloadAppUpdate}
+        label={downloading ? '取消下载' : '立即更新'}
+        solid={!downloading}
+        onPress={downloading ? cancelAppUpdateDownload : downloadAppUpdate}
         style={styles.primaryBtn}
       />
 
