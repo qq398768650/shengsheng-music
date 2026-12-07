@@ -25,12 +25,17 @@ public final class BsPatch {
 
   private BsPatch() {}
 
+  /**
+   * bsdiff 的 offtin：低 7 字节存数值、最高字节的 bit7 是符号位。
+   * 不能按完整 64 位有符号 long 读，否则 `-20713719` 这种负数会被读成
+   * `-(2^63 + 20713719)`，旧文件指针直接飞掉。
+   */
   private static long readLong(byte[] buf, int off) {
-    long value = 0;
-    for (int i = 7; i >= 0; i--) {
+    long value = buf[off + 7] & 0x7FL;
+    for (int i = 6; i >= 0; i--) {
       value = (value << 8) | (buf[off + i] & 0xFFL);
     }
-    return value;
+    return (buf[off + 7] & 0x80) != 0 ? -value : value;
   }
 
   private static byte[] readFile(File file) throws IOException {
