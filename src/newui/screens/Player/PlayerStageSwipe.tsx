@@ -12,7 +12,7 @@ import {
 
 import { MOTION, PLAYER } from '@/newui/theme'
 
-/** 横滑方向：right 右滑进歌词，left 左滑回唱片 */
+/** 横滑方向：left 左滑进歌词，right 右滑回唱片 */
 export type StageSwipeDirection = 'right' | 'left'
 
 /** 舞台形态，与容器的 `lyricOn` 一一对应 */
@@ -20,17 +20,30 @@ export type StagePhase = 'disc' | 'lyric'
 
 /**
  * 判定一次舞台横滑并给出方向，否则 null：
- * 水平位移 ≥ stageSwipeMinDx，且 ≥ 垂直位移 × stageSwipeSlope（纵向占优让给歌词滚动）。
+ * 快速轻扫（横向速度够快且没被纵向拖走）直接认，短距离甩动也响应；
+ * 否则要求水平位移 ≥ stageSwipeMinDx，且 ≥ 垂直位移 × stageSwipeSlope（纵向占优让给歌词滚动）。
  */
-export const resolveStageSwipe = (dx: number, dy: number): StageSwipeDirection | null => {
+export const resolveStageSwipe = (
+  dx: number,
+  dy: number,
+  vx = 0,
+): StageSwipeDirection | null => {
   const absX = Math.abs(dx)
+  const absY = Math.abs(dy)
+  const forward = dx !== 0 ? dx > 0 : vx > 0
+  if (
+    Math.abs(vx) >= PLAYER.stageSwipeFlingVx &&
+    absX >= absY * PLAYER.stageSwipeFlingSlope
+  ) {
+    return forward ? 'right' : 'left'
+  }
   if (absX < PLAYER.stageSwipeMinDx) return null
-  if (absX < Math.abs(dy) * PLAYER.stageSwipeSlope) return null
-  return dx > 0 ? 'right' : 'left'
+  if (absX < absY * PLAYER.stageSwipeSlope) return null
+  return forward ? 'right' : 'left'
 }
 
 export const stagePhaseForDirection = (direction: StageSwipeDirection): StagePhase =>
-  direction === 'right' ? 'lyric' : 'disc'
+  direction === 'left' ? 'lyric' : 'disc'
 
 export interface PlayerStageSwipeProps {
   /** 当前舞台形态 */
@@ -105,7 +118,7 @@ export const PlayerStageSwipe = memo(({
       onStartShouldSetPanResponder: () => false,
       // 只在「明显横向位移」时接管；纵向位移一律放行
       onMoveShouldSetPanResponder: (_event, gesture) =>
-        enabledRef.current && resolveStageSwipe(gesture.dx, gesture.dy) !== null,
+        enabledRef.current && resolveStageSwipe(gesture.dx, gesture.dy, gesture.vx) !== null,
       // 上一次切换的动画可能还在跑：接手指前先把它停下，避免两路动画抢同一值
       onPanResponderGrant: () => {
         shift.stopAnimation()
@@ -114,12 +127,12 @@ export const PlayerStageSwipe = memo(({
         shift.setValue(gesture.dx)
       },
       onPanResponderRelease: (_event, gesture) => {
-        const direction = resolveStageSwipe(gesture.dx, gesture.dy)
+        const direction = resolveStageSwipe(gesture.dx, gesture.dy, gesture.vx)
         if (direction === null || !enabledRef.current) {
           retreat()
           return
         }
-        // 已经在目标形态（例如歌词页继续右滑）：不空转切页动画，直接回弹
+        // 已经在目标形态（例如歌词页继续左滑）：不空转切页动画，直接回弹
         if (stagePhaseForDirection(direction) === phaseRef.current) {
           retreat()
           return

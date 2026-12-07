@@ -170,9 +170,9 @@ export const PlayerScreen = ({ componentId }: PlayerScreenProps) => {
     void playPrev()
   }, [handleSeekCommit, maxPlayTime, nowPlayTime])
 
-  // 右滑 → 歌词，左滑 → 唱片
+  // 左滑 → 歌词，右滑 → 唱片
   const handleStageSwipe = useCallback((direction: StageSwipeDirection) => {
-    setLyricOn(direction === 'right')
+    setLyricOn(direction === 'left')
   }, [])
 
   return (

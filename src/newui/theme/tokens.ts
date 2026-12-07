@@ -903,10 +903,13 @@ export const PLAYER = {
   topRightSlot: 34,
   crumbGap: 8,
   stagePaddingY: 16,
-  /** 舞台横滑（唱片 ↔ 歌词）接管阈值：水平 ≥ 24 且 ≥ 垂直 × 1.5，避免误吞按钮点击；
+  /** 舞台横滑（唱片 ↔ 歌词）接管阈值：水平 ≥ 12 且 ≥ 垂直 × 1.1，避免误吞按钮点击；
+   *  轻扫不靠位移，横向速度 ≥ 0.3 且 ≥ 垂直 × 0.7 直接认；
    *  判定见 screens/Player/PlayerStageSwipe.ts 的 resolveStageSwipe */
-  stageSwipeMinDx: 24,
-  stageSwipeSlope: 1.5,
+  stageSwipeMinDx: 12,
+  stageSwipeSlope: 1.1,
+  stageSwipeFlingVx: 0.3,
+  stageSwipeFlingSlope: 0.7,
   /** 模糊不可用时的封面渐变降级底透明度 */
   bgOpacity: 0.45,
   /** 降级底渐变方向（近竖向略右斜） */
