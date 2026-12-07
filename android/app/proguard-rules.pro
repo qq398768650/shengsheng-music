@@ -24,3 +24,8 @@
   **[] $VALUES;
   public *;
 }
+
+# 增量更新：commons-compress 的 bzip2 解码
+-keep class org.apache.commons.compress.compressors.bzip2.** { *; }
+-keep class cn.toside.music.mobile.utils.BsPatch { *; }
+-dontwarn org.apache.commons.compress.**

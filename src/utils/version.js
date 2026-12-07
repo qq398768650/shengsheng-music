@@ -1,7 +1,7 @@
 import { httpGet } from '@/utils/request'
-import { author, name } from '../../package.json'
+import { author, name, version as currentVersion } from '../../package.json'
 import { downloadFile, stopDownload, temporaryDirectoryPath } from '@/utils/fs'
-import { getSupportedAbis, installApk } from '@/utils/nativeModules/utils'
+import { getApkPath, getApkVersionCode, getSupportedAbis, installApk, applyPatch } from '@/utils/nativeModules/utils'
 import { APP_PROVIDER_NAME } from '@/config/constant'
 
 /** 更新包下载镜像（按顺序回退；空串 = 直连 GitHub） */
@@ -91,14 +91,7 @@ let downloadJobId = null
 const noop = (total, download) => {}
 let apkSavePath
 
-export const downloadNewVersion = async(version, onDownload = noop) => {
-  const abi = await getTargetAbi()
-  const url = `https://github.com/${author.name}/${name}/releases/download/v${version}/${name}-v${version}-${abi}.apk`
-  const savePath = temporaryDirectoryPath + '/shengsheng-music.apk'
-
-  if (downloadJobId) stopDownload(downloadJobId)
-
-  // 下载源：国内镜像优先，直连 GitHub 兜底；任一失败自动换下一个
+const downloadWithMirrors = (url, savePath, onDownload) => {
   const downloadOnce = (index) => {
     const { jobId, promise } = downloadFile(downloadMirrors[index] + url, savePath, {
       progressInterval: 500,
@@ -118,11 +111,36 @@ export const downloadNewVersion = async(version, onDownload = noop) => {
       return downloadOnce(index + 1)
     })
   }
+  return downloadOnce(0)
+}
 
-  return downloadOnce(0).then(() => {
-    apkSavePath = savePath
-    return updateApp()
-  })
+export const downloadNewVersion = async(version, onDownload = noop) => {
+  const abi = await getTargetAbi()
+  const releaseBase = `https://github.com/${author.name}/${name}/releases/download/v${version}`
+
+  if (downloadJobId) stopDownload(downloadJobId)
+
+  // 1. 增量：只拉 from→to 的 BSDIFF40 补丁，本地和已安装的 APK 合成
+  if (currentVersion != version) {
+    const patchPath = temporaryDirectoryPath + '/shengsheng-music.patch'
+    const newApkPath = temporaryDirectoryPath + '/shengsheng-music-new.apk'
+    try {
+      await downloadWithMirrors(`${releaseBase}/patch-v${currentVersion}-to-v${version}-${abi}.bin`, patchPath, onDownload)
+      await applyPatch(await getApkPath(), patchPath, newApkPath)
+      // 合成结果必须能被系统正确解析出版本号，否则按失败处理回退全量
+      if (!await getApkVersionCode(newApkPath)) throw new Error('合成后的 APK 无效')
+      apkSavePath = newApkPath
+      return await updateApp()
+    } catch (err) {
+      console.log('[update] 增量更新不可用，回退全量:', err?.message ?? err)
+    }
+  }
+
+  // 2. 全量：镜像优先，直连 GitHub 兜底
+  const savePath = temporaryDirectoryPath + '/shengsheng-music.apk'
+  await downloadWithMirrors(`${releaseBase}/${name}-v${version}-${abi}.apk`, savePath, onDownload)
+  apkSavePath = savePath
+  return updateApp()
 }
 
 export const updateApp = async() => {

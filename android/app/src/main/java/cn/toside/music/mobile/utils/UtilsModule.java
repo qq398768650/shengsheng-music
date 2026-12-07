@@ -7,6 +7,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -210,6 +211,42 @@ public class UtilsModule extends ReactContextBaseJavaModule {
       intent.setDataAndType(Uri.parse("file://" + file), "application/vnd.android.package-archive");
       reactContext.startActivity(intent);
       promise.resolve(null);
+    }
+  }
+
+  @ReactMethod
+  public void getApkPath(Promise promise) {
+    try {
+      promise.resolve(reactContext.getApplicationInfo().sourceDir);
+    } catch (Exception e) {
+      promise.reject("Utils", "getApkPath: " + e.getMessage());
+    }
+  }
+
+  @ReactMethod
+  public void getApkVersionCode(String apkPath, Promise promise) {
+    try {
+      PackageInfo info = reactContext.getPackageManager().getPackageArchiveInfo(apkPath, 0);
+      if (info == null) {
+        promise.resolve(null);
+        return;
+      }
+      //noinspection deprecation
+      int code = Build.VERSION.SDK_INT >= 28 ? (int) info.getLongVersionCode() : info.versionCode;
+      promise.resolve(code);
+    } catch (Exception e) {
+      promise.reject("Utils", "getApkVersionCode: " + e.getMessage());
+    }
+  }
+
+  @ReactMethod
+  public void applyPatch(String oldPath, String patchPath, String newPath, Promise promise) {
+    try {
+      BsPatch.patch(new File(oldPath), new File(patchPath), new File(newPath));
+      promise.resolve(null);
+    } catch (Exception e) {
+      Log.e("Utils", "applyPatch failed", e);
+      promise.reject("Utils", "applyPatch: " + e.getMessage());
     }
   }
 

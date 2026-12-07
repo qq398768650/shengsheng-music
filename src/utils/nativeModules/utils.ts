@@ -8,6 +8,16 @@ export const getSupportedAbis = UtilsModule.getSupportedAbis
 
 export const installApk = (filePath: string, fileProviderAuthority: string) => UtilsModule.installApk(filePath, fileProviderAuthority)
 
+/** 当前已安装 APK 的路径（增量更新拿它当旧文件） */
+export const getApkPath = UtilsModule.getApkPath as () => Promise<string>
+
+/** 读取任意 APK 文件里声明的 versionCode；解析失败返回 null */
+export const getApkVersionCode = UtilsModule.getApkVersionCode as (apkPath: string) => Promise<number | null>
+
+/** 用 BSDIFF40 补丁把旧 APK 合成为新 APK */
+export const applyPatch = (oldPath: string, patchPath: string, newPath: string) =>
+  UtilsModule.applyPatch(oldPath, patchPath, newPath) as Promise<void>
+
 
 export const screenkeepAwake = () => {
   if (global.lx.isScreenKeepAwake) return
